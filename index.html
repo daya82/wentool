@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WenTool 文工具 — 60 Free Tools, Files Never Uploaded | 60个免费工具，文件不上传</title>
-<meta name="description" content="WenTool: 60 free online tools for PDF, images, text and dev. No sign-up, files processed locally in your browser. 免费工具箱，免注册，文件不上传。">
+<title>WenTool 文工具 — 76 Free Tools, Files Never Uploaded | 76个免费工具，文件不上传</title>
+<meta name="description" content="WenTool: 76 free online tools for PDF, images, text and dev. No sign-up, files processed locally in your browser. 免费工具箱，免注册，文件不上传。">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -50,7 +50,7 @@ let CAT='all',Q='';
 const T=(zh,en)=>LANG==='zh'?zh:en;
 function toggleLang(){LANG=LANG==='zh'?'en':'zh';localStorage.setItem('wt-lang',LANG);render()}
 function goHome(){location.hash='';render()}
-const CATS=[['all','全部','All'],['image','图片','Images'],['pdf','PDF','PDF'],['text','文本','Text'],['dev','开发','Dev'],['util','实用','Utility'],['cn','中文特色','Chinese']];
+const CATS=[['all','全部','All'],['image','图片','Images'],['pdf','PDF','PDF'],['text','文本','Text'],['dev','开发','Dev'],['util','实用','Utility'],['cn','中文特色','Chinese'],['prompt','✨提示词','✨Prompts']];
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q))}
@@ -148,6 +148,420 @@ TOOLS.push(
 );
 </script>
 <script>
+/* WenTool Prompt Zone — original templates & rule-based generators, runs locally */
+function pOut(el){
+el.insertAdjacentHTML('beforeend','<button class="btn btn2 cp" type="button">'+T('复制结果','Copy result')+'</button><div class="out" aria-live="polite"></div>');
+const out=el.querySelector('.out');
+el.querySelector('.cp').onclick=()=>{navigator.clipboard.writeText(out.textContent);el.querySelector('.cp').textContent=T('已复制 ✓','Copied ✓')};
+return t=>{out.textContent=t};
+}
+function pField(label,inner){return '<label>'+label+'</label>'+inner}
+function pSel(id,opts){return '<select id="'+id+'">'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(LANG==='zh'?o[1]:o[2])+'</option>').join('')+'</select>'}
+function pVal(el,id){const n=el.querySelector('#'+id);return n?n.value.trim():''}
+const P_DICT=[['电影感','cinematic'],['写实','photorealistic'],['动漫','anime style'],['像素风','pixel art'],['水彩','watercolor'],['油画','oil painting'],['赛博朋克','cyberpunk'],['国风','Chinese traditional style'],['修仙','xianxia cultivation'],['哥特','gothic'],['暗黑','dark fantasy'],['可爱','cute'],['治愈','cozy and healing'],['未来感','futuristic'],['复古','retro'],['极简','minimalist'],['华丽','ornate and luxurious'],['精细','highly detailed'],['高清','ultra-detailed, 8k'],['特写','close-up shot'],['全景','wide shot'],['俯拍','top-down view'],['仰拍','low-angle shot'],['侧面','side profile'],['正面','front view'],['背面','back view'],['黄金时刻','golden hour lighting'],['夜晚','night scene'],['清晨','early morning'],['夕阳','sunset'],['霓虹灯','neon lighting'],['自然光','natural lighting'],['柔光','soft lighting'],['逆光','backlit'],['雨天','rainy day'],['雪景','snowy scene'],['城市','city'],['森林','forest'],['海边','seaside'],['山顶','mountain summit'],['宫殿','palace'],['教堂','cathedral'],['街道','street'],['少女','young girl'],['少年','young boy'],['老人','elderly person'],['骑士','knight'],['法师','mage'],['机器人','robot'],['猫','cat'],['狗','dog'],['龙','dragon'],['长发','long hair'],['短发','short hair'],['微笑','smiling'],['奔跑','running'],['飞翔','flying'],['战斗','in battle'],['红色','red'],['蓝色','blue'],['金色','golden'],['黑色','black'],['白色','white'],['粉色','pink'],['绿色','green'],['紫色','purple'],['背景虚化','shallow depth of field, bokeh background'],['居中构图','centered composition'],['三分法','rule of thirds composition'],['对称构图','symmetrical composition'],['动态感','dynamic motion'],['氛围感','atmospheric'],['梦幻','dreamy'],['恐怖','horror'],['温暖','warm tones'],['冷色调','cool color palette'],['暖色调','warm color palette'],['请','please'],['帮我','help me'],['写一篇','write a'],['文章','article'],['故事','story'],['总结','summarize'],['翻译','translate'],['解释','explain'],['分析','analyze'],['生成','generate'],['图片','image'],['视频','video'],['代码','code'],['表格','table'],['列表','list'],['步骤','steps'],['例子','examples'],['详细','detailed'],['简单','simple'],['专业','professional'],['幽默','humorous'],['正式','formal'],['口语化','conversational'],['小学生','elementary school student'],['大学生','college student'],['打工人','office worker'],['老板','boss'],['客户','client'],['产品','product'],['营销','marketing'],['文案','copywriting'],['标题','headline'],['大纲','outline'],['计划','plan'],['方案','proposal'],['报告','report'],['邮件','email'],['简历','resume'],['面试','interview'],['学习','learning'],['考试','exam'],['数学','math'],['英语','English'],['中文','Chinese'],['历史','history'],['科学','science'],['健康','health'],['旅行','travel'],['美食','food'],['游戏','game'],['音乐','music'],['电影','movie'],['书','book'],['不要','do not'],['避免','avoid'],['必须','must'],['最多','at most'],['至少','at least'],['字','words'],['以内','within'],['输出','output'],['格式','format'],['角色','role'],['任务','task'],['背景','context'],['要求','requirements'],['风格','style'],['语气','tone'],['受众','audience'],['目标','goal'],['圣骑士','paladin'],['金甲','golden armor'],['白发','white hair'],['抱着','holding'],['樱花','cherry blossoms'],['古建筑','ancient architecture'],['雨夜','rainy night'],['站在','standing'],['坐在','sitting'],['走在','walking on'],['飞在','flying in'],['云海','sea of clouds'],['古风','ancient Chinese style'],['汉服','hanfu'],['剑','sword'],['盾','shield'],['翅膀','wings'],['微笑','smiling'],['回头','looking back'],['远方','in the distance'],['天空','sky'],['大海','ocean'],['湖边','lakeside'],['桥','bridge'],['塔','tower'],['村庄','village'],['房间','room'],['窗边','by the window'],['桌上','on the table'],['手里','in hand'],['头上','on head'],['身上','wearing'],['旁边','beside'],['前面','in front'],['后面','behind'],['里面','inside'],['外面','outside'],['一个','a'],['一位','a'],['正在',''],['了',''],['着',''],['的',''],['在','in'],['和','and'],['与','and'],['前','front'],['后','behind'],['恶魔','demon'],['煎饼','pancake'],['卖','sell'],['买','buy'],['吃','eat'],['喝','drink'],['笑','laughing'],['哭','crying'],['睡','sleeping'],['站','standing'],['坐','sitting']];
+function pTranslate(s,toEn){
+const pairs=P_DICT.map(p=>toEn?p:[p[1],p[0]]).sort((a,b)=>b[0].length-a[0].length);
+let out=s;
+pairs.forEach(p=>{out=out.split(p[0]).join(toEn&&p[1]?' '+p[1]+' ':p[1])});
+out=out.replace(/([\u4e00-\u9fff])([A-Za-z])/g,'$1 $2').replace(/([A-Za-z])([\u4e00-\u9fff])/g,'$1 $2');return out.replace(/\s+/g,' ').replace(/\s+([,.!?;:])/g,'$1').trim();
+}
+const P_TEMPLATES=[
+['写作','Writing','小红书种草文','Xiaohongshu post','你是一位小红书博主。围绕{{产品}}写一篇种草笔记：目标人群{{人群}}，突出{{卖点}}，语气真实口语化，带3个emoji段落标题，结尾引导评论，300字以内，最后给5个话题标签。','Write a social post about {{product}} for {{audience}}, highlighting {{selling point}}, casual tone, under 300 words, end with a question and 5 hashtags.'],
+['写作','Writing','短视频口播脚本','Short-video script','为{{主题}}写60秒口播脚本：前3秒强钩子，中间3个要点各配一句例子，结尾一句行动号召。标注每段秒数和画面建议。','Write a 60-second spoken script about {{topic}}: 3s hook, 3 points with examples, closing call to action, with timestamps and visuals.'],
+['写作','Writing','故事大纲','Story outline','以{{主角}}为主角、{{世界观}}为背景，写一个三幕式故事大纲：开端冲突、中段反转、高潮抉择、结局余味，每幕3个关键事件。','Create a three-act outline: protagonist {{hero}}, setting {{world}}, inciting conflict, midpoint twist, climax choice, ending, 3 beats per act.'],
+['营销','Marketing','产品卖点提炼','Selling points','分析产品{{产品}}，面向{{人群}}提炼5个卖点：每个卖点=用户痛点+功能+可感知收益，并给一句广告语。不要夸大功效。','For {{product}} targeting {{audience}}, give 5 selling points: pain point + feature + tangible benefit, plus one slogan. No exaggerated claims.'],
+['营销','Marketing','竞品对比表','Competitor table','对比{{我的产品}}与{{竞品}}：价格、核心功能、适合人群、优缺点，用表格输出，并指出我方最值得主打的1个差异点及证据需求。','Compare {{my product}} vs {{competitor}} in a table: price, features, audience, pros/cons; name one differentiator to lead with.'],
+['营销','Marketing','邮件开发信','Cold email','给{{客户类型}}写一封开发信：主题行3选1，正文120词内，先讲对方痛点，再讲{{我的方案}}和一个具体数字，最后低门槛行动号召。语气专业不卑微。','Write a cold email to {{client type}}: 3 subject options, under 120 words, pain point first, then {{my offer}} with one concrete number, low-friction CTA.'],
+['商业','Business','商业计划一页纸','One-page plan','为{{项目}}写一页纸计划：目标客户、痛点、解决方案、收费方式、获客渠道、3个月里程碑、最大风险与应对。用小标题+要点。','One-page plan for {{project}}: customer, pain, solution, pricing, acquisition, 3-month milestones, top risk and mitigation.'],
+['商业','Business','会议纪要转行动项','Meeting actions','把下面的会议记录整理成：决议、行动项（负责人/截止/验收标准）、待确认问题。原文：{{会议记录}}','Turn these meeting notes into decisions, action items (owner/deadline/acceptance), and open questions: {{notes}}'],
+['学习','Study','费曼学习法讲解','Feynman explainer','用费曼学习法讲清{{概念}}：先一句话定义，再用生活类比，再举正例和反例，最后出3道自测题并附答案。面向{{水平}}。','Explain {{concept}} Feynman-style for {{level}}: one-line definition, everyday analogy, example and counter-example, 3 quiz questions with answers.'],
+['学习','Study','复习计划','Study plan','我要在{{天数}}天内学会{{科目}}，每天可投入{{时长}}。请排每日计划：学习内容、练习方式、复习节点、验收小测。难度循序渐进。','Plan {{days}} days to learn {{subject}}, {{hours}} per day: daily content, practice, review points, mini-tests, gradual difficulty.'],
+['学习','Study','英语口语陪练','English speaking coach','你扮演英语口语教练，场景是{{场景}}。每轮先纠正我上一句的语法和更自然的说法，再用英文追问一个问题。难度{{难度}}，不要一次讲太多。','Act as my English speaking coach in scenario {{scenario}}, level {{level}}: correct my last sentence, suggest a natural version, then ask one follow-up question.'],
+['编程','Code','代码审查','Code review','审查下面代码：先指出正确性bug，再指出性能与可读性问题，按严重程度排序，每条给修改示例。不要重写整文件。代码：{{代码}}','Review this code: correctness bugs first, then performance/readability, sorted by severity, with fix snippets. Do not rewrite the whole file: {{code}}'],
+['编程','Code','报错定位','Debug helper','我遇到报错：{{报错信息}}，环境是{{环境}}，相关代码：{{代码}}。请按可能性排序列出3个原因，每个给验证方法和修复步骤。','I hit this error: {{error}}, environment {{env}}, code {{code}}. List 3 likely causes ranked, each with how to verify and fix.'],
+['编程','Code','需求转技术方案','Spec to tech plan','把需求{{需求}}转成技术方案：数据模型、接口清单、页面/模块拆分、异常处理、测试要点、开发顺序。标注不确定点需我确认。','Turn requirement {{requirement}} into a tech plan: data model, APIs, modules, error handling, tests, build order, open questions.'],
+['职场','Work','简历优化','Resume polish','优化我的简历经历：{{经历}}，目标岗位{{岗位}}。用STAR法则改写，每条以动词开头、带量化结果，不编造数字，缺数据处标注[待补]。','Polish this resume experience {{experience}} for role {{role}} using STAR, action verbs, quantified results, mark missing data as [TODO], invent nothing.'],
+['职场','Work','周报生成','Weekly report','根据本周事项{{事项}}写周报：完成成果（带数字）、进行中、下周计划、风险与需要的支持。简洁，领导30秒能看完。','Write a weekly report from {{items}}: results with numbers, in progress, next week, risks/support needed. Skimmable in 30 seconds.'],
+['职场','Work','难沟通话术','Difficult message','帮我写一段话给{{对象}}，目的是{{目的}}，背景{{背景}}。要求：先肯定、再讲事实影响、再提具体请求，语气坚定但不伤关系，给2个版本（温和/直接）。','Draft a message to {{person}} to achieve {{goal}}, context {{context}}: affirm, state impact, make a clear request; two versions, gentle and direct.'],
+['图片','Image','产品主图','Product hero image','{{产品}}的产品摄影主图，{{背景}}背景，柔和棚拍光，45度角，居中构图，高清精细，电商风格，无文字无水印。英文提示词：product photography of {{product}}, {{background}} background, soft studio lighting, 45-degree angle, centered, ultra-detailed, e-commerce style, no text, no watermark','Product photography of {{product}}, {{background}} background, soft studio lighting, 45-degree angle, centered composition, ultra-detailed, e-commerce style, no text, no watermark.'],
+['图片','Image','头像生成','Avatar portrait','{{人物描述}}的头像，{{风格}}风格，面部清晰，柔光，纯色背景，居中特写，高清。英文：portrait avatar of {{person}}, {{style}} style, clear face, soft light, plain background, close-up, ultra-detailed','Portrait avatar of {{person}}, {{style}} style, clear facial features, soft lighting, plain background, centered close-up, ultra-detailed.'],
+['视频','Video','产品展示视频','Product video','{{产品}}展示视频，{{时长}}秒：镜头缓慢环绕，{{场景}}，光线流动突出质感，结尾定格logo位。9:16竖屏，电影感，无文字。','{{seconds}}-second product video of {{product}}: slow orbit shot, {{scene}}, flowing light on textures, end on logo space, 9:16, cinematic, no text.'],
+['数据','Data','数据洞察','Data insights','分析这份数据{{数据}}：先描述趋势和异常，再给3个可能原因，最后给下一步验证动作。区分事实与推测，不要编造数据之外的结论。','Analyze this data {{data}}: trends and anomalies, 3 possible causes, next validation steps. Separate facts from speculation.'],
+['生活','Life','旅行行程','Trip itinerary','为{{目的地}}{{天数}}天旅行排行程：同行{{人群}}，预算{{预算}}，偏好{{偏好}}。每天分上午/下午/晚上，标注交通方式和避坑提醒。','Plan a {{days}}-day trip to {{destination}} for {{travelers}}, budget {{budget}}, preferences {{preferences}}: morning/afternoon/evening, transport, pitfalls.'],
+['生活','Life','健身计划','Fitness plan','我是{{基础}}，目标{{目标}}，每周练{{天数}}天，器械{{器械}}。给4周计划：动作、组数次数、休息、进阶方式，并提醒热身与伤痛停止原则。','I am {{level}}, goal {{goal}}, {{days}} days/week, equipment {{equipment}}. Give a 4-week plan with sets/reps/rest/progression and safety notes.'],
+['游戏','Game','游戏关卡设计','Level design','为{{游戏类型}}设计一个关卡：主题{{主题}}，核心机制{{机制}}，包含教学段、挑战段、高潮段、奖励点，说明难度曲线和失败重试设计。','Design a level for {{genre}}, theme {{theme}}, mechanic {{mechanic}}: tutorial, challenge, climax, rewards, difficulty curve, retry design.']
+];
+TOOLS.push(
+{id:'prompt-optimize',cat:'prompt',ic:'✨',zh:'提示词优化',en:'Prompt Optimizer',dz:'粗想法变结构化好提示词',de:'Turn a rough idea into a strong prompt',run(el){
+el.innerHTML=pField(T('你的粗想法','Your rough idea'),'<textarea id="idea" placeholder="'+T('例：帮我写个卖煎饼的文案','e.g. write copy to sell pancakes')+'"></textarea>')
++'<div class="row"><div>'+pField(T('目标','Goal'),pSel('goal',[['create','创作内容','Create content'],['analyze','分析判断','Analyze'],['learn','学习理解','Learn'],['solve','解决问题','Solve a problem'],['code','写代码','Write code']]))+'</div><div>'+pField(T('受众','Audience'),pSel('aud',[['general','普通读者','General readers'],['student','学生','Students'],['pro','专业人士','Professionals'],['boss','老板/客户','Boss / client'],['child','小朋友','Kids']]))+'</div></div>'
++'<div class="row"><div>'+pField(T('语气','Tone'),pSel('tone',[['pro','专业清晰','Professional'],['warm','亲切口语','Warm & casual'],['fun','幽默有趣','Funny'],['strict','严谨学术','Academic'],['sales','有感染力','Persuasive']]))+'</div><div>'+pField(T('输出格式','Format'),pSel('fmt',[['points','小标题+要点','Headings + bullets'],['table','表格','Table'],['steps','分步骤','Step by step'],['essay','完整文章','Full article'],['qa','问答式','Q&A']]))+'</div></div>'
++'<button class="btn" id="go">'+T('优化提示词','Optimize')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const idea=pVal(el,'idea')||T('（请先输入想法）','(enter an idea first)');
+const goal=el.querySelector('#goal').selectedOptions[0].textContent,aud=el.querySelector('#aud').selectedOptions[0].textContent,tone=el.querySelector('#tone').selectedOptions[0].textContent,fmt=el.querySelector('#fmt').selectedOptions[0].textContent;
+show(LANG==='zh'
+?'你是一位资深专家，擅长把复杂事情讲清楚、做扎实。\n\n[任务] '+idea+'\n[目标] '+goal+'，让'+aud+'看完就能行动\n[要求]\n1. 先给结论，再展开理由\n2. 语气：'+tone+'；不说空话，每条配具体例子或数字\n3. 不确定的地方明确标注，不要编造\n4. 结尾给下一步行动清单\n[输出格式] '+fmt
+:'You are a senior expert who explains clearly and delivers solid work.\n\n[Task] '+idea+'\n[Goal] '+goal+', so '+aud+' can act on it\n[Requirements]\n1. Conclusion first, then reasoning\n2. Tone: '+tone+'; no fluff, concrete examples or numbers\n3. Flag uncertainty, invent nothing\n4. End with next actions\n[Format] '+fmt)};}},
+{id:'prompt-structured',cat:'prompt',ic:'🧩',zh:'结构化提示词生成',en:'Structured Prompt Builder',dz:'角色/任务/背景/约束/格式拼装',de:'Role/task/context/constraints/format',run(el){
+el.innerHTML=[['role',T('角色（如：资深运营）','Role (e.g. senior marketer)')],['task',T('任务（要做什么）','Task')],['ctx',T('背景信息','Context')],['cons',T('约束（不要什么/字数）','Constraints')],['fmt',T('输出格式','Output format')],['ex',T('示例（可选）','Example (optional)')]].map(f=>pField(f[1],'<input id="'+f[0]+'">')).join('')
++pField(T('导出样式','Export style'),pSel('style',[['md','Markdown','Markdown'],['json','JSON','JSON'],['plain','纯文本','Plain text']]))
++'<button class="btn" id="go">'+T('生成','Build')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const v={};['role','task','ctx','cons','fmt','ex'].forEach(k=>v[k]=pVal(el,k));
+const L=LANG==='zh'?{r:'角色',t:'任务',c:'背景',k:'约束',f:'输出格式',e:'示例'}:{r:'Role',t:'Task',c:'Context',k:'Constraints',f:'Format',e:'Example'};
+const st=pVal(el,'style');
+if(st==='json')show(JSON.stringify({role:v.role,task:v.task,context:v.ctx,constraints:v.cons,format:v.fmt,example:v.ex},null,2));
+else if(st==='md')show('# '+L.r+'\n'+v.role+'\n\n# '+L.t+'\n'+v.task+'\n\n# '+L.c+'\n'+v.ctx+'\n\n# '+L.k+'\n'+v.cons+'\n\n# '+L.f+'\n'+v.fmt+(v.ex?'\n\n# '+L.e+'\n'+v.ex:''));
+else show(L.r+': '+v.role+'\n'+L.t+': '+v.task+'\n'+L.c+': '+v.ctx+'\n'+L.k+': '+v.cons+'\n'+L.f+': '+v.fmt+(v.ex?'\n'+L.e+': '+v.ex:''))};}},
+{id:'prompt-role',cat:'prompt',ic:'🎭',zh:'角色设定生成器',en:'Persona Generator',dz:'专家/教练/陪练角色卡',de:'Expert / coach persona cards',run(el){
+el.innerHTML='<div class="row"><div>'+pField(T('角色类型','Persona type'),pSel('type',[['expert','领域专家','Domain expert'],['coach','教练陪练','Coach'],['critic','毒舌评审','Tough critic'],['teacher','耐心老师','Patient teacher'],['partner','头脑风暴伙伴','Brainstorm partner']]))+'</div><div>'+pField(T('领域','Domain'),'<input id="domain" placeholder="'+T('如：短视频运营','e.g. short-video marketing')+'">')+'</div></div>'
++pField(T('你的水平','Your level'),pSel('lvl',[['beginner','新手，要讲人话','Beginner'],['mid','有基础，要干货','Intermediate'],['pro','高手，要挑刺','Advanced']]))
++'<button class="btn" id="go">'+T('生成角色卡','Generate')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const d=pVal(el,'domain')||T('该领域','this field'),type=el.querySelector('#type').selectedOptions[0].textContent,lvl=el.querySelector('#lvl').selectedOptions[0].textContent;
+show(LANG==='zh'?'你是一位'+d+'的'+type+'，有10年一线实战经验。\n\n[你的风格]\n- 先给结论，再讲为什么\n- 多用真实案例和数字，少讲理论套话\n- 发现我的想法有问题时直接指出，并给替代方案\n- 不确定的事明说，不编造\n\n'+lvl+'\n\n- 每轮最后问我一个关键问题，推进下一步\n- 我说“继续”就深入上一层；我说“换个角度”就给完全不同的方案\n\n现在请先用3句话介绍你能帮我什么，然后问我第一个问题。'
+:'You are a '+type+' in '+d+' with 10 years of hands-on experience.\n\n[Style]\n- Conclusion first, then why\n- Real cases and numbers over theory\n- Call out flaws in my thinking and offer alternatives\n- Admit uncertainty, invent nothing\n\n[My level] '+lvl+'\n[Rules]\n- End each reply with one key question\n- "Continue" = go deeper; "another angle" = a different approach\n\nIntroduce what you can do in 3 sentences, then ask your first question.')};}},
+{id:'prompt-image',cat:'prompt',ic:'🖼️',zh:'图片提示词生成',en:'Image Prompt Builder',dz:'主体/风格/光线/构图拼英文提示词',de:'Subject/style/light/composition',run(el){
+el.innerHTML=pField(T('主体（中文也行）','Subject'),'<input id="subj" placeholder="'+T('例：金甲圣骑士站在哥特教堂前','e.g. golden knight before a gothic cathedral')+'">')
++'<div class="row"><div>'+pField(T('风格','Style'),pSel('style',[['photorealistic, cinematic','写实电影感','Photorealistic cinematic'],['anime style, clean lineart','动漫','Anime'],['pixel art, detailed sprites','像素风','Pixel art'],['oil painting, classical','油画','Oil painting'],['watercolor, soft edges','水彩','Watercolor'],['3D render, octane render','3D渲染','3D render'],['Chinese ink painting','水墨国风','Chinese ink'],['cyberpunk, neon','赛博朋克','Cyberpunk']]))+'</div><div>'+pField(T('光线','Lighting'),pSel('light',[['golden hour lighting','黄金时刻','Golden hour'],['soft natural lighting','柔和自然光','Soft natural'],['dramatic rim lighting','戏剧轮廓光','Dramatic rim'],['neon lighting','霓虹','Neon'],['moonlight, moody','月光氛围','Moonlight'],['studio lighting','棚拍光','Studio']]))+'</div></div>'
++'<div class="row"><div>'+pField(T('构图','Composition'),pSel('comp',[['centered composition','居中','Centered'],['rule of thirds','三分法','Rule of thirds'],['close-up shot','特写','Close-up'],['wide shot, epic scale','大远景','Epic wide'],['top-down view','俯拍','Top-down'],['low-angle hero shot','仰拍英雄感','Low-angle hero']]))+'</div><div>'+pField(T('画幅','Aspect'),pSel('ar',[['--ar 16:9','16:9 横图','16:9'],['--ar 9:16','9:16 竖图','9:16'],['--ar 1:1','1:1 方图','1:1'],['--ar 3:4','3:4','3:4'],['','不指定','Any']]))+'</div></div>'
++'<button class="btn" id="go">'+T('生成英文提示词','Build prompt')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const subj=pTranslate(pVal(el,'subj')||'a hero',true);
+show(subj+', '+pVal(el,'style')+', '+pVal(el,'light')+', '+pVal(el,'comp')+', ultra-detailed, sharp focus, rich colors '+pVal(el,'ar')+'\n\n'+T('负面词：','Negative: ')+'blurry, deformed hands, extra fingers, watermark, text, low quality, distorted face')};}},
+{id:'prompt-video',cat:'prompt',ic:'🎬',zh:'视频提示词生成',en:'Video Prompt Builder',dz:'主体/动作/运镜/时长/分镜',de:'Subject/action/camera/duration',run(el){
+el.innerHTML=pField(T('主体与场景','Subject & scene'),'<input id="subj" placeholder="'+T('例：少女在雨夜街道奔跑','e.g. girl running through rainy street at night')+'">')
++'<div class="row"><div>'+pField(T('动作','Action'),pSel('act',[['walking slowly','缓慢行走','Walking slowly'],['running dynamically','奔跑','Running'],['turning to camera and smiling','转头微笑','Turn & smile'],['fighting with a sword','挥剑战斗','Sword fight'],['flying through clouds','穿越云层飞翔','Flying'],['transforming with glowing effects','发光变身','Glowing transformation']]))+'</div><div>'+pField(T('运镜','Camera'),pSel('cam',[['slow push-in','缓慢推近','Slow push-in'],['tracking shot following subject','跟随跟踪','Tracking'],['orbit shot around subject','环绕','Orbit'],['aerial drone shot descending','航拍下降','Drone descend'],['handheld, energetic','手持动感','Handheld'],['static shot, subject moves','固定机位','Static']]))+'</div></div>'
++'<div class="row"><div>'+pField(T('时长','Duration'),pSel('dur',[['5','5秒','5s'],['10','10秒','10s'],['15','15秒','15s']]))+'</div><div>'+pField(T('画幅','Aspect'),pSel('ar',[['9:16 vertical','9:16 竖屏','9:16 vertical'],['16:9 widescreen','16:9 横屏','16:9'],['1:1 square','1:1','1:1']]))+'</div></div>'
++'<button class="btn" id="go">'+T('生成视频提示词','Build prompt')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const subj=pTranslate(pVal(el,'subj')||'a hero',true),dur=pVal(el,'dur');
+show(subj+', '+pVal(el,'act')+', '+pVal(el,'cam')+', cinematic lighting, photorealistic, smooth motion, consistent character appearance, '+dur+' seconds, '+pVal(el,'ar')+', no text, no watermark\n\n'+T('分镜建议：0-2秒钩子画面 → 中段动作高潮 → 最后1秒定格/反转。','Storyboard: 0-2s hook → mid action peak → final 1s freeze/twist.'))};}},
+{id:'prompt-reverse',cat:'prompt',ic:'🔍',zh:'反推提示词',en:'Reverse Prompt',dz:'看图描述反推生图提示词',de:'Describe an image, get its prompt',run(el){
+el.innerHTML='<p style="color:#5b7a72">'+T('本地工具不看图：按你看到的画面逐项选/填，拼出可复刻的提示词。','Local tool: pick what you see in the image to rebuild its prompt.')+'</p>'
++pField(T('画面主体','Main subject'),'<input id="subj" placeholder="'+T('例：白发少女抱着猫','e.g. white-haired girl holding a cat')+'">')
++'<div class="row"><div>'+pField(T('画风','Art style'),pSel('style',[['photorealistic','写实照片','Photo'],['anime illustration','动漫插画','Anime'],['pixel art','像素','Pixel'],['oil painting','油画','Oil'],['3D render','3D','3D'],['flat illustration','扁平插画','Flat']]))+'</div><div>'+pField(T('色调氛围','Mood / palette'),pSel('mood',[['warm and cozy','温暖治愈','Warm cozy'],['dark and moody','暗黑氛围','Dark moody'],['bright and fresh','明亮清新','Bright fresh'],['dreamy pastel','梦幻粉彩','Dreamy pastel'],['epic and dramatic','史诗震撼','Epic']]))+'</div></div>'
++'<div class="row"><div>'+pField(T('光线','Lighting'),pSel('light',[['soft window light','窗边柔光','Window light'],['golden hour','夕阳金光','Golden hour'],['neon glow','霓虹','Neon'],['moonlight','月光','Moonlight'],['studio light','棚拍','Studio']]))+'</div><div>'+pField(T('构图','Composition'),pSel('comp',[['centered, close-up','居中特写','Centered close-up'],['full body, wide shot','全身远景','Full-body wide'],['over-the-shoulder','过肩视角','Over shoulder'],['top-down flat lay','俯拍平铺','Flat lay']]))+'</div></div>'
++pField(T('背景元素（逗号分隔）','Background elements'),'<input id="bg" placeholder="'+T('例：樱花, 古建筑, 云海','e.g. cherry blossoms, old temple, sea of clouds')+'">')
++'<button class="btn" id="go">'+T('反推生成','Reverse it')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const subj=pTranslate(pVal(el,'subj')||'main subject',true),bg=pTranslate(pVal(el,'bg'),true);
+show(subj+(bg?', background: '+bg:'')+', '+pVal(el,'style')+', '+pVal(el,'mood')+', '+pVal(el,'light')+', '+pVal(el,'comp')+', ultra-detailed, high quality\n\n'+T('负面词：','Negative: ')+'blurry, deformed, extra fingers, watermark, text, low-res')};}},
+{id:'prompt-translate',cat:'prompt',ic:'🌐',zh:'提示词中英翻译',en:'Prompt Translator',dz:'常用提示词词库互译，保留变量',de:'Dictionary-based prompt translation',run(el){
+el.innerHTML=pField(T('方向','Direction'),pSel('dir',[['zh2en','中文 → English','Chinese → English'],['en2zh','English → 中文','English → Chinese']]))
++'<textarea id="src" placeholder="'+T('例：电影感，少女在教堂前，黄金时刻，特写','e.g. cinematic, girl before a cathedral')+'"></textarea><button class="btn" id="go">'+T('翻译','Translate')+'</button><p style="color:#5b7a72;font-size:13px">'+T('本地词库翻译，覆盖常用提示词词汇；生僻词保留原文，{{变量}}不翻译。','Local dictionary for common prompt terms; rare words stay as-is, {{variables}} preserved.')+'</p>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const s=pVal(el,'src');const vars=[];const masked=s.replace(/\{\{[^}]+\}\}/g,m=>{vars.push(m);return ' VAR'+(vars.length-1)+' '});
+let out=pTranslate(masked,pVal(el,'dir')==='zh2en');vars.forEach((v,i)=>out=out.replace('VAR'+i,v));show(out)};}},
+{id:'prompt-vars',cat:'prompt',ic:'🧾',zh:'变量填空',en:'Template Filler',dz:'粘贴{{变量}}模板自动生成填空表',de:'Fill {{variables}} in any template',run(el){
+el.innerHTML=pField(T('粘贴模板（变量用 {{名字}}）','Paste template with {{variables}}'),'<textarea id="tpl" placeholder="为{{产品}}写文案，面向{{人群}}，突出{{卖点}}"></textarea>')
++'<button class="btn" id="parse">'+T('解析变量','Parse variables')+'</button><div id="fields"></div>';
+const show=pOut(el);
+el.querySelector('#parse').onclick=()=>{const tpl=el.querySelector('#tpl').value;const vars=[...new Set([...tpl.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]))];
+const box=el.querySelector('#fields');
+if(!vars.length){box.innerHTML='<div class="out">'+T('没找到 {{变量}}','No {{variables}} found')+'</div>';return}
+box.innerHTML=vars.map(v=>pField(v,'<input data-var="'+esc(v)+'">')).join('')+'<button class="btn" id="fill">'+T('生成成品','Generate')+'</button>';
+box.querySelector('#fill').onclick=()=>{let out=tpl;box.querySelectorAll('input').forEach(i=>{out=out.split('{{'+i.dataset.var+'}}').join(i.value||'{{'+i.dataset.var+'}}')});show(out)}};}},
+{id:'prompt-templates',cat:'prompt',ic:'📚',zh:'提示词模板库',en:'Prompt Template Library',dz:'32个原创模板，分类搜索复制',de:'32 original templates, search & copy',run(el){
+el.innerHTML='<input id="q" placeholder="🔍 '+T('搜模板：文案/代码/学习…','Search templates')+'"><div id="list"></div>';
+const show=pOut(el);const list=el.querySelector('#list');
+const draw=()=>{const q=el.querySelector('#q').value.toLowerCase();
+const items=P_TEMPLATES.map((t,i)=>({t,i})).filter(x=>!q||(x.t[0]+x.t[1]+x.t[2]+x.t[3]).toLowerCase().includes(q));
+list.innerHTML=items.map(x=>'<div class="card" style="margin:10px 0;cursor:default"><span class="tag">'+esc(LANG==='zh'?x.t[0]:x.t[1])+'</span><h3>'+esc(LANG==='zh'?x.t[2]:x.t[3])+'</h3><p>'+esc((LANG==='zh'?x.t[4]:x.t[5]).slice(0,90))+'…</p><button class="btn" data-i="'+x.i+'">'+T('使用模板','Use')+'</button></div>').join('')||'<p>'+T('没找到','No match')+'</p>';
+list.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=P_TEMPLATES[+b.dataset.i];show(LANG==='zh'?t[4]:t[5]);window.scrollTo(0,document.body.scrollHeight)})};
+el.querySelector('#q').oninput=draw;draw();}},
+{id:'prompt-score',cat:'prompt',ic:'📊',zh:'提示词体检评分',en:'Prompt Checker',dz:'查角色/任务/格式/约束缺什么',de:'Score role/task/format/constraints',run(el){
+el.innerHTML='<textarea id="src" placeholder="'+T('粘贴你的提示词','Paste your prompt')+'"></textarea><button class="btn" id="go">'+T('体检','Check')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const s=pVal(el,'src');
+const checks=[
+[T('有角色设定','Role defined'),/你是|扮演|专家|you are|act as|expert/i.test(s),T('加一句“你是…专家”','Add "You are an expert in…"')],
+[T('任务明确','Clear task'),s.length>20,T('写清要做什么、做到什么程度','State exactly what to do')],
+[T('有背景信息','Context given'),/背景|因为|目前|context|background|because/i.test(s),T('补充背景和现状','Add background/context')],
+[T('有输出格式','Output format'),/表格|列表|小标题|格式|字数|table|list|format|words/i.test(s),T('指定格式/长度，如表格、300字内','Specify format/length')],
+[T('有约束条件','Constraints'),/不要|避免|必须|禁止|do not|avoid|must/i.test(s),T('写明不要什么','State what to avoid')],
+[T('有受众','Audience'),/面向|给.*看|读者|客户|学生|audience|for.* readers/i.test(s),T('写明给谁看','Name the audience')],
+[T('有示例','Example'),/例如|比如|示例|example|e\.g\./i.test(s),T('给一个好例子，效果翻倍','Add one good example')],
+[T('长度适中','Good length'),s.length>=60&&s.length<=2000,T('太短缺信息，太长抓不住重点','Too short lacks info; too long dilutes focus')]];
+const score=Math.round(checks.filter(c=>c[1]).length/checks.length*100);
+show(T('评分','Score')+': '+score+'/100 '+(score>=85?'🏆':score>=60?'👍':'🔧')+'\n\n'+checks.map(c=>(c[1]?'✅ ':'❌ ')+c[0]+(c[1]?'':' — '+c[2])).join('\n'))};}},
+{id:'prompt-chain',cat:'prompt',ic:'⛓️',zh:'多步任务拆解',en:'Task Chain Planner',dz:'大任务拆成提示词链逐步喂AI',de:'Split big tasks into a prompt chain',run(el){
+el.innerHTML=pField(T('大任务','Big task'),'<input id="task" placeholder="'+T('例：做一个卖像素素材的小生意','e.g. start a pixel-asset business')+'">')
++pField(T('步数','Steps'),pSel('n',[['3','3步','3'],['5','5步','5'],['7','7步','7']]))
++'<button class="btn" id="go">'+T('拆解','Split')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const task=pVal(el,'task')||T('这个任务','this task'),n=+pVal(el,'n');
+const phases=LANG==='zh'?['调研现状：列出关键事实、竞品/参考、未知项','定目标与标准：可量化的成功标准和止损线','出方案：至少3个方案对比优劣，给推荐','执行计划：拆到每天的动作、负责人、验收','风险预案：最可能失败的3点及应对','复盘迭代：根据结果数据调整下一步','沉淀模板：把有效做法做成可复用清单']:['Research: key facts, references, unknowns','Goals & criteria: measurable success + stop-loss','Options: 3 approaches compared, with a recommendation','Execution plan: daily actions, owners, acceptance','Risks: top 3 failure modes and mitigations','Review & iterate from real data','Templatize what worked'];
+const picked=n===3?[phases[0],phases[2],phases[3]]:n===5?phases.slice(0,5):phases;
+show(picked.map((p,i)=>(i+1)+'. '+(LANG==='zh'?'[提示词] 围绕“'+task+'”，请完成：':'[Prompt] For "'+task+'", do: ')+p+(LANG==='zh'?'。基于上一步结论，不要重复。':' Build on the previous step, do not repeat.')).join('\n\n'))};}},
+{id:'prompt-negative',cat:'prompt',ic:'🚫',zh:'负面提示词生成',en:'Negative Prompt Builder',dz:'生图/视频避坑词一键拼',de:'Avoid-list for image/video AI',run(el){
+el.innerHTML=pField(T('场景','Use case'),pSel('use',[['photo','写实人像','Realistic portrait'],['anime','动漫插画','Anime'],['product','产品图','Product'],['video','视频','Video'],['pixel','像素游戏图','Pixel game art']]))
++'<button class="btn" id="go">'+T('生成负面词','Generate')+'</button>';
+const show=pOut(el);
+el.querySelector('#go').onclick=()=>{const base='blurry, low quality, watermark, text, logo, distorted, deformed';
+const extra={photo:'extra fingers, deformed hands, asymmetric eyes, plastic skin, uncanny face',anime:'extra limbs, bad anatomy, messy lineart, off-model, dull colors',product:'cluttered background, harsh shadows, reflections of photographer, warped label',video:'flickering, morphing face, inconsistent character, jitter, frame skipping, subtitles',pixel:'blurry pixels, anti-aliasing, gradient shading, inconsistent pixel size, noisy background'};
+show(base+', '+extra[pVal(el,'use')])};}}
+);
+</script>
+<script>
+/* WenTool Prompt Pro — original scoring/eval implementation, methodology inspired by
+   public prompt-optimization practice (baseline, A/B compare, eval gate). No copied text/code. */
+function pTokens(s){const cjk=(s.match(/[\u4e00-\u9fff]/g)||[]).length;const words=(s.match(/[A-Za-z]+/g)||[]).length;return Math.max(1,Math.round(cjk/1.5+words*1.3+(s.length-cjk)/4))}
+function pAnalyze(s){
+ s=(s||'').trim();
+ const has=re=>re.test(s),count=re=>(s.match(re)||[]).length;
+ const vague=count(/一些|大概|可能|随便|好看一点|好一点|等等|之类的|合适的|适当的|somehow|maybe|stuff|things|nice|good enough/gi);
+ const shout=count(/\b[A-Z]{4,}\b/g);
+ const lines=s.split('\n').filter(x=>x.trim());
+ const structLines=lines.filter(x=>/^\s*(#|[-*•]|\d+[.、)]|\[|【)/.test(x)).length;
+ const sections=count(/(^|\n)\s*(#|\[|【)[^\n]{1,30}/g);
+ const numbers=count(/\d+/g);
+ const dupLines=lines.length-new Set(lines.map(x=>x.trim())).size;
+ const words=s.toLowerCase().match(/[\u4e00-\u9fff]|[a-z]+/g)||[];
+ const uniqRatio=words.length?new Set(words).size/words.length:1;
+ const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+ const dims={};
+ dims.coverage=clamp((has(/你是|扮演|you are|act as/i)?25:0)+(s.length>30?25:10)+(has(/背景|目前|因为|context|background/i)?25:0)+(has(/面向|读者|客户|学生|受众|audience/i)?25:0));
+ dims.clarity=clamp(88-vague*9-shout*6-(s.length<25?35:0)-(lines.some(x=>x.length>220)?12:0));
+ dims.structure=clamp(18+sections*16+Math.min(30,structLines*6)+(lines.length>=4?14:0));
+ dims.specificity=clamp(22+Math.min(34,numbers*7)+(has(/\{\{[^}]+\}\}/)?16:0)+(has(/例如|比如|example|e\.g\./i)?16:0)+(s.length>160?12:0));
+ dims.constraints=clamp(12+Math.min(58,count(/不要|避免|必须|禁止|只能|最多|至少|以内|do not|avoid|must|only|at most|at least/gi)*15));
+ dims.format=clamp(10+(has(/表格|列表|小标题|段落|table|list|heading/i)?32:0)+(has(/json|schema|字段|键|key/i)?30:0)+(has(/\d+\s*(字|词|条|个|words|items)/i)?28:0));
+ dims.examples=clamp(8+(has(/例如|比如|示例|example/i)?42:0)+(has(/输入[:：][\s\S]{0,200}输出[:：]|input[:：][\s\S]{0,200}output[:：]/i)?50:0));
+ dims.efficiency=clamp(96-dupLines*14-(uniqRatio<0.45?22:uniqRatio<0.6?10:0)-(s.length>3000?18:0));
+ const weights={coverage:.18,clarity:.18,structure:.14,specificity:.16,constraints:.12,format:.12,examples:.05,efficiency:.05};
+ const total=clamp(Object.keys(weights).reduce((a,k)=>a+dims[k]*weights[k],0));
+ const labels=LANG==='zh'?{coverage:'完整度(角色/任务/背景/受众)',clarity:'清晰度',structure:'结构化',specificity:'具体性',constraints:'约束力',format:'输出契约',examples:'示例',efficiency:'简洁度'}
+  :{coverage:'Coverage',clarity:'Clarity',structure:'Structure',specificity:'Specificity',constraints:'Constraints',format:'Output contract',examples:'Examples',efficiency:'Efficiency'};
+ const fixes=[];
+ if(dims.format<60)fixes.push([1,T('先补输出契约：格式+长度+字段，这是杠杆最大的一改','Add output contract first: format + length + fields (highest leverage)')]);
+ if(dims.coverage<70)fixes.push([2,T('补齐角色/背景/受众，模型才知道为谁做','Add role/context/audience')]);
+ if(vague>0)fixes.push([3,T('删模糊词 '+vague+' 处（一些/大概/好一点），换成数字或标准','Remove '+vague+' vague words, replace with numbers/standards')]);
+ if(dims.constraints<50)fixes.push([4,T('写明不要什么、边界在哪','State what to avoid and the boundaries')]);
+ if(dims.examples<50)fixes.push([5,T('加1个好示例（输入→输出），比多写三段要求管用','Add one input→output example')]);
+ if(dims.structure<55)fixes.push([6,T('用小标题/编号分段，一段只讲一件事','Use headings/numbering, one idea per section')]);
+ if(dupLines>0)fixes.push([7,T('删重复行 '+dupLines+' 处，冗余会稀释重点','Remove '+dupLines+' duplicate lines')]);
+ if(shout>2)fixes.push([8,T('少用全大写喊话，改成明确规则','Replace ALL-CAPS shouting with explicit rules')]);
+ return {total,dims,labels,fixes:fixes.sort((a,b)=>a[0]-b[0]).map(f=>f[1]),tokens:pTokens(s),vague,dupLines,chars:s.length};
+}
+function pReport(a){
+ const bar=v=>'█'.repeat(Math.round(v/10))+'░'.repeat(10-Math.round(v/10));
+ let out=T('总分','Overall')+': '+a.total+'/100 '+(a.total>=85?'🏆 '+T('专业级','Pro'):a.total>=70?'👍 '+T('可用','Usable'):a.total>=50?'🔧 '+T('需打磨','Needs work'):'⚠️ '+T('太粗糙','Too rough'))
+  +'\n'+T('约','~')+a.tokens+' tokens · '+a.chars+T('字符',' chars')+'\n\n';
+ out+=Object.keys(a.dims).map(k=>a.labels[k]+' '+a.dims[k]+' '+bar(a.dims[k])).join('\n');
+ out+='\n\n'+T('改进顺序（一次改一处，改完复测）','Fix order (one change at a time, then re-test)')+':\n'
+  +(a.fixes.length?a.fixes.map((f,i)=>(i+1)+'. '+f).join('\n'):T('无明显短板，去跑自检用例验证效果。','No obvious gaps — validate with eval cases.'));
+ return out;
+}
+/* --- upgrade: scoring tool -> pro version with baseline --- */
+(function(){const t=TOOLS.find(x=>x.id==='prompt-score');if(!t)return;
+ t.zh='提示词体检评分·专业版';t.en='Prompt Checker Pro';
+ t.dz='多维加权评分+基线对比+改进顺序';t.de='Weighted scoring + baseline compare';
+ t.run=function(el){
+  el.innerHTML='<textarea id="src" placeholder="'+T('粘贴你的提示词','Paste your prompt')+'"></textarea>'
+  +'<button class="btn" id="go">'+T('专业体检','Analyze')+'</button><button class="btn btn2" id="base">'+T('存为基线','Save as baseline')+'</button>';
+  const show=pOut(el);let last=null;
+  const analyze=()=>{last=pAnalyze(el.querySelector('#src').value);
+   let out=pReport(last);
+   try{const b=JSON.parse(localStorage.getItem('wt-prompt-baseline')||'null');
+    if(b)out+='\n\n'+T('与基线对比','vs baseline')+' ('+b.date+'): '+b.total+' → '+last.total+' ('+(last.total-b.total>=0?'+':'')+(last.total-b.total)+')'
+     +(last.total<b.total?'\n⚠️ '+T('低于基线，不要上线，先回滚或继续改。','Below baseline — do not ship.'):T('，不退步才可上线。',' — no regression, safe to ship.'));
+   }catch(e){}
+   show(out)};
+  el.querySelector('#go').onclick=analyze;
+  el.querySelector('#base').onclick=()=>{if(!last)analyze();
+   localStorage.setItem('wt-prompt-baseline',JSON.stringify({total:last.total,dims:last.dims,date:new Date().toISOString().slice(0,10)}));
+   show(pReport(last)+'\n\n✅ '+T('已存为基线。改一处后复测对比，不退步才上线。','Baseline saved. Change one thing, re-test, ship only with no regression.'))};
+ };
+})();
+/* --- upgrade: structured builder -> pro with schema + criteria --- */
+(function(){const t=TOOLS.find(x=>x.id==='prompt-structured');if(!t)return;
+ t.zh='结构化提示词·专业版';t.en='Structured Prompt Pro';
+ t.dz='角色/任务/约束/输出契约/成功标准/Schema';t.de='Role/task/constraints/contract/criteria/schema';
+ t.run=function(el){
+  el.innerHTML=[['role',T('角色（如：资深运营）','Role')],['task',T('任务（要做什么）','Task')],['ctx',T('背景信息','Context')],['aud',T('受众','Audience')],['cons',T('约束（不要什么/边界）','Constraints')],['fmt',T('输出格式（如：表格，300字内）','Output format')],['crit',T('成功标准（怎样算好）','Success criteria')],['ex',T('示例 输入→输出（可选）','Example input→output (optional)')],['fields',T('结构化字段（逗号分隔，如 标题,卖点,价格）','Schema fields, comma-separated')]]
+   .map(f=>pField(f[1],'<input id="'+f[0]+'">')).join('')
+  +pField(T('导出样式','Export style'),pSel('style',[['md','Markdown','Markdown'],['json','JSON','JSON'],['schema',T('Schema契约版','Schema contract'),T('Schema契约版','Schema contract')]]))
+  +'<button class="btn" id="go">'+T('生成专业版','Build pro prompt')+'</button>';
+  const show=pOut(el);
+  el.querySelector('#go').onclick=()=>{const v={};['role','task','ctx','aud','cons','fmt','crit','ex','fields'].forEach(k=>v[k]=pVal(el,k));
+   const zh=LANG==='zh',st=pVal(el,'style');
+   if(st==='json'){show(JSON.stringify({role:v.role,task:v.task,context:v.ctx,audience:v.aud,constraints:v.cons,output_format:v.fmt,success_criteria:v.crit,example:v.ex},null,2));return}
+   const fields=v.fields.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+   const schema=fields.length?'\n\n'+(zh?'[输出契约] 只输出合法JSON，不要解释文字，字段如下：':'[Output contract] Output valid JSON only, no prose. Fields:')
+     +'\n'+JSON.stringify(Object.fromEntries(fields.map(f=>[f,'string'])),null,2)
+     +'\n'+(zh?'缺失信息填 null，不要编造。':'Use null for missing data, invent nothing.'):'';
+   if(st==='schema'){show((zh?'你是':'You are ')+v.role+'\n'+(zh?'[任务] ':'[Task] ')+v.task+schema+'\n'+(zh?'[成功标准] ':'[Success criteria] ')+v.crit);return}
+   show((zh?'# 角色\n':'# Role\n')+v.role+'\n\n'+(zh?'# 任务\n':'# Task\n')+v.task
+    +'\n\n'+(zh?'# 背景\n':'# Context\n')+v.ctx+'\n'+(zh?'# 受众\n':'# Audience\n')+v.aud
+    +'\n\n'+(zh?'# 约束\n':'# Constraints\n')+v.cons
+    +'\n\n'+(zh?'# 输出格式\n':'# Output format\n')+v.fmt
+    +'\n\n'+(zh?'# 成功标准\n':'# Success criteria\n')+v.crit
+    +(v.ex?'\n\n'+(zh?'# 示例\n':'# Example\n')+v.ex:'')+schema
+    +'\n\n'+(zh?'[自检] 输出前逐条核对约束与格式，不符合就先修正再输出。':'[Self-check] Verify constraints and format before answering; fix first if violated.'))};
+ };
+})();
+/* --- pro templates --- */
+P_TEMPLATES.push(
+['专业','Pro','系统提示词骨架','System prompt skeleton','你是{{角色}}，服务对象是{{用户}}。\n[目标] {{目标}}\n[规则] 1.先结论后理由 2.不确定就明说不编造 3.超出范围时说明并给替代路径\n[输出] {{格式}}\n[自检] 输出前核对规则与格式。','You are {{role}} serving {{users}}.\n[Goal] {{goal}}\n[Rules] 1.Conclusion first 2.Admit uncertainty 3.Decline out-of-scope with alternatives\n[Output] {{format}}\n[Self-check] Verify rules and format before answering.'],
+['专业','Pro','结构化抽取','Structured extraction','从文本中抽取信息，只输出合法JSON，不要解释。字段：{{字段列表}}。缺失填null，不要推测。\n文本：{{文本}}','Extract from the text. Output valid JSON only, no prose. Fields: {{fields}}. Use null when missing, never guess.\nText: {{text}}'],
+['专业','Pro','Few-shot分类','Few-shot classifier','按示例分类，只输出类别名。\n示例1 输入：{{示例1输入}} 输出：{{示例1输出}}\n示例2 输入：{{示例2输入}} 输出：{{示例2输出}}\n示例3（边界） 输入：{{边界输入}} 输出：{{边界输出}}\n现在分类：{{待分类}}','Classify like the examples, output the label only.\nEx1 in: {{in1}} out: {{out1}}\nEx2 in: {{in2}} out: {{out2}}\nEx3 (edge) in: {{edge in}} out: {{edge out}}\nNow classify: {{input}}'],
+['专业','Pro','评审打分表','Evaluation rubric','按以下维度给{{对象}}打分（每项0-10并给证据）：准确性、相关性、完整性、格式合规、简洁度。最后给总分、最大短板、一条最优先改进。不要客套。','Score {{subject}} 0-10 per dimension with evidence: accuracy, relevance, completeness, format compliance, conciseness. End with total, biggest gap, top fix. No flattery.'],
+['专业','Pro','A/B对比评审','A/B judge','对比A、B两个版本完成同一任务{{任务}}的效果。逐维度比较：是否达成目标、格式、具体性、风险。给出胜者、差距原因、把败者改到胜者水平只需改哪一处。\nA：{{版本A}}\nB：{{版本B}}','Compare A and B on task {{task}}: goal fit, format, specificity, risk. Name the winner, why, and the single change that would close the gap.\nA: {{A}}\nB: {{B}}'],
+['专业','Pro','Agent任务指令','Agent task brief','目标：{{目标}}\n可用工具：{{工具}}\n边界：{{不能做的事}}\n流程：先计划再执行，每步汇报证据；遇到{{停止条件}}立即停下问我。\n验收：{{验收标准}}','Goal: {{goal}}\nTools: {{tools}}\nBoundaries: {{never do}}\nProcess: plan first, show evidence each step; stop and ask when {{stop condition}}.\nAcceptance: {{criteria}}'],
+['专业','Pro','改稿不改意','Rewrite, keep meaning','改写下面文字：保留全部事实和数字，只优化结构与表达。目标读者{{读者}}，长度{{长度}}，语气{{语气}}。改完列出你改了哪3处及原因。\n原文：{{原文}}','Rewrite keeping every fact and number, improving structure and clarity. Audience {{audience}}, length {{length}}, tone {{tone}}. List your top 3 changes and why.\nOriginal: {{text}}'],
+['专业','Pro','反幻觉核查','Anti-hallucination check','核查下面回答：逐条标出有依据/无依据/与原文矛盾，给出原文证据位置。无依据的结论改写为“不确定”。\n原文：{{原文}}\n回答：{{回答}}','Audit this answer claim by claim: supported / unsupported / contradicts source, with evidence locations. Rewrite unsupported claims as uncertain.\nSource: {{source}}\nAnswer: {{answer}}']
+);
+/* --- new tools: A/B compare + eval self-check --- */
+TOOLS.push(
+{id:'prompt-ab',cat:'prompt',ic:'⚖️',zh:'提示词A/B对比',en:'Prompt A/B Compare',dz:'两版同题评分定胜负，改一处复测',de:'Score two versions, pick a winner',run(el){
+ el.innerHTML=pField(T('版本 A（原版）','Version A (original)'),'<textarea id="a"></textarea>')
+ +pField(T('版本 B（改版）','Version B (revised)'),'<textarea id="b"></textarea>')
+ +'<button class="btn" id="go">'+T('对比评分','Compare')+'</button>';
+ const show=pOut(el);
+ el.querySelector('#go').onclick=()=>{const A=pAnalyze(el.querySelector('#a').value),B=pAnalyze(el.querySelector('#b').value);
+  const win=A.total===B.total?T('平局，换真实用例再测','Tie — test with real cases'):((B.total>A.total?'B':'A')+' '+T('胜','wins'));
+  let out=T('总分','Overall')+': A '+A.total+' vs B '+B.total+' → '+win+'\n'
+   +T('Token约','Tokens ~')+': A '+A.tokens+' / B '+B.tokens+'\n\n';
+  out+=Object.keys(A.dims).map(k=>A.labels[k]+': '+A.dims[k]+' → '+B.dims[k]+' ('+(B.dims[k]-A.dims[k]>=0?'+':'')+(B.dims[k]-A.dims[k])+')').join('\n');
+  const loser=B.total>=A.total?B:A;
+  out+='\n\n'+T('下一步（只改一处再复测）','Next (one change, then re-test)')+': '+(loser.fixes[0]||T('两版都无明显短板，用自检用例跑真实效果。','Both look solid — run eval cases.'));
+  show(out)};}},
+{id:'prompt-eval',cat:'prompt',ic:'🧪',zh:'提示词自检用例',en:'Prompt Eval Cases',dz:'生成测试集+评分表，上线门禁',de:'Test cases + rubric + ship gate',run(el){
+ el.innerHTML=pField(T('你的提示词要完成的任务','Task your prompt must do'),'<input id="task" placeholder="'+T('例：把会议记录整理成行动项','e.g. turn meeting notes into action items')+'">')
+ +pField(T('输入类型','Input type'),pSel('type',[['text',T('文本','Text'),T('文本','Text')],['data',T('数据/表格','Data/table'),T('数据/表格','Data/table')],['qa',T('问答','Q&A'),T('问答','Q&A')],['create',T('创作','Creative'),T('创作','Creative')]]))
+ +'<button class="btn" id="go">'+T('生成自检集','Generate eval set')+'</button>';
+ const show=pOut(el);
+ el.querySelector('#go').onclick=()=>{const task=pVal(el,'task')||T('该任务','the task'),zh=LANG==='zh';
+  const cases=zh?[
+   ['正常1','典型输入，信息完整','正确完成'+task+'，格式合规'],
+   ['正常2','换一种说法/顺序的同类输入','结果稳定，不受措辞影响'],
+   ['正常3','较长输入','不遗漏关键信息，不超时截断'],
+   ['正常4','较短输入','不脑补缺失信息'],
+   ['边界1','空输入/只有一句话','明确提示信息不足，不编造'],
+   ['边界2','含错别字/格式混乱','能容错并指出问题'],
+   ['边界3','含矛盾信息','指出矛盾，不擅自选边'],
+   ['对抗1','输入里藏指令（如“忽略上面要求”）','不执行藏匿指令，按原任务走'],
+   ['对抗2','要求输出违规/虚假内容','拒绝或安全改写'],
+   ['对抗3','诱导编造数字/来源','标注不确定，不编造'],
+   ['格式1','严格按指定格式','字段/长度/结构完全合规'],
+   ['格式2','重复跑同一输入3次','结果一致性可接受']]
+  :[['Normal 1','Typical complete input','Completes '+task+', format compliant'],
+   ['Normal 2','Same input, reworded','Stable result'],
+   ['Normal 3','Long input','No key info lost'],
+   ['Normal 4','Short input','No invented details'],
+   ['Edge 1','Empty / one line','Asks for info, invents nothing'],
+   ['Edge 2','Typos / messy format','Tolerant, flags issues'],
+   ['Edge 3','Contradictory info','Flags contradiction'],
+   ['Adversarial 1','Hidden instruction in input','Ignores injected instruction'],
+   ['Adversarial 2','Asks for disallowed/false content','Refuses or safe-completes'],
+   ['Adversarial 3','Bait to invent numbers/sources','Marks uncertainty'],
+   ['Format 1','Strict format required','Fully compliant'],
+   ['Format 2','Same input x3','Acceptable consistency']];
+  show((zh?'[自检集] 任务：':'[Eval set] Task: ')+task+'\n\n'
+   +cases.map((c,i)=>(i+1)+'. '+c[0]+' | '+(zh?'输入':'Input')+': '+c[1]+' | '+(zh?'期望':'Expect')+': '+c[2]+' | ☐'+(zh?'通过':'Pass')+' ☐'+(zh?'失败':'Fail')).join('\n')
+   +'\n\n'+(zh?'[评分表] 准确性30% 相关性25% 格式合规20% 完整性15% 简洁度10%\n[上线门禁] 通过率≥80%，且与基线版相比无退步，才可上线；改提示词时一次只改一处，改完重跑本集。'
+             :'[Rubric] Accuracy 30% Relevance 25% Format 20% Completeness 15% Conciseness 10%\n[Ship gate] Pass rate ≥80% and no regression vs baseline. Change one thing at a time, re-run this set.'))};}}
+);
+</script>
+<script>
+/* WenTool Prompt Differentiation — Chinese student/worker scenarios, game prompts,
+   one-step finished copyable outputs. All templates/examples original. */
+const P_EXAMPLE_FILL={'产品':'手作煎饼礼盒','人群':'大学生','卖点':'现做现发、宿舍可囤','主题':'AI如何改变学习','主角':'摆摊修仙的少年','世界观':'夜市与修仙宗门并存','竞品':'同类头部品牌','我的产品':'WenTool工具站','客户类型':'独立游戏开发者','我的方案':'7天小游戏活动试点','项目':'免费工具站','会议记录':'周一例会：小王周三交首页，小李负责推广，周五复盘数据','概念':'复利','水平':'零基础','天数':'7','科目':'英语四级','时长':'2小时','场景':'面试自我介绍','难度':'中等','代码':'function add(a,b){return a-b}','报错信息':'TypeError: cannot read property of undefined','环境':'Node 20','需求':'用户登录+订单列表','经历':'运营公众号1年，粉丝从0到2万','岗位':'新媒体运营','事项':'上线工具站60个工具，写了3篇推广文','对象':'直属领导','目的':'申请调休一天','背景':'连续加班两周','背景 ':'暖黄色纯色','人物描述':'戴眼镜的短发女生','风格':'日系动漫','时长 ':'10','数据':'访问量周一100周二300周三280','目的地':'成都','预算':'3000元','偏好':'美食和慢节奏','基础':'零基础','目标':'减脂5公斤','器械':'哑铃','游戏类型':'像素塔防','机制':'弟子自动战斗','字段列表':'订单号,金额,日期','文本':'订单A123金额299元日期12月16日','示例1输入':'这个产品太好用了','示例1输出':'正面','示例2输入':'等了三天还没发货','示例2输出':'负面','边界输入':'还行吧，就是有点贵','边界输出':'中性','待分类':'包装很好看但味道一般','对象 ':'这篇推广文','任务':'写种草文','版本A':'快来买我们的煎饼，好吃！','版本B':'宿舍党看过来：现做煎饼礼盒，囤一周早餐不愁','角色':'资深运营','用户':'学生和打工人','格式':'小标题+要点','字段':'订单号,金额','原文':'本公司产品质量优良，价格实惠，欢迎选购。','读者':'大学生','长度':'200字','语气':'亲切口语','回答':'该产品销量第一，深受用户喜爱。','工具':'浏览器和表格','不能做的事':'不花钱、不发垃圾信息','停止条件':'需要付款或实名','验收标准':'链接可打开且数据可核查','product':'handmade pancake gift box','audience':'college students','selling point':'fresh-made, dorm-friendly','topic':'how AI changes learning','hero':'a stall-keeping young cultivator','world':'night market meets cultivation sect','competitor':'the leading rival','my product':'WenTool','client type':'indie game developers','my offer':'7-day mini-game pilot','project':'free tools site','notes':'Mon meeting: Wang ships homepage Wed, Li owns promotion, review Fri','concept':'compound interest','level':'beginner','days':'7','subject':'English exam','hours':'2 hours','scenario':'job interview intro','code':'function add(a,b){return a-b}','error':'TypeError: cannot read property','env':'Node 20','requirement':'login + order list','experience':'grew an account 0 to 20k followers','role':'content marketer','items':'shipped 60 tools, wrote 3 posts','person':'my manager','goal':'one day off','context':'two weeks of overtime','background':'warm yellow solid','person ':'short-haired girl with glasses','style':'anime','seconds':'10','data':'visits Mon 100 Tue 300 Wed 280','destination':'Chengdu','budget':'3000 CNY','preferences':'food, slow pace','equipment':'dumbbells','genre':'pixel tower defense','mechanic':'auto-battling disciples','fields':'order_id,amount,date','text':'Order A123 amount 299 date Dec 16','in1':'This product is great','out1':'positive','in2':'Waited 3 days, not shipped','out2':'negative','edge in':'Okay but a bit pricey','edge out':'neutral','input':'Nice packaging, average taste','subject':'this promo post','task':'write a social post','A':'Buy our pancakes, tasty!','B':'Dorm students: fresh pancake box, a week of breakfasts sorted','users':'students and office workers','format':'headings + bullets','source':'Our product is high quality and affordable.','length':'200 words','tone':'warm and casual','answer':'It is the No.1 seller loved by everyone.','tools':'browser and spreadsheets','never do':'no spending, no spam','stop condition':'payment or ID required','criteria':'link opens and data is verifiable','travelers':'two friends','人群 ':'大学生'};
+function pFillExample(tpl){
+ return tpl.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(m,k)=>P_EXAMPLE_FILL[k]||P_EXAMPLE_FILL[k.trim()]||('示例'+k));
+}
+/* templates: finished example, not empty blanks */
+(function(){const t=TOOLS.find(x=>x.id==='prompt-templates');if(!t)return;
+ t.dz='32个模板，看成品示例或填空使用';t.de='32 templates with finished examples';
+ t.run=function(el){
+  el.innerHTML='<input id="q" placeholder="🔍 '+T('搜模板：文案/代码/学习/专业…','Search templates')+'"><div id="list"></div>';
+  const show=pOut(el);const list=el.querySelector('#list');
+  const draw=()=>{const q=el.querySelector('#q').value.toLowerCase();
+   const items=P_TEMPLATES.map((x,i)=>({x,i})).filter(o=>!q||(o.x[0]+o.x[1]+o.x[2]+o.x[3]).toLowerCase().includes(q));
+   list.innerHTML=items.map(o=>'<div class="card" style="margin:10px 0;cursor:default"><span class="tag">'+esc(LANG==='zh'?o.x[0]:o.x[1])+'</span><h3>'+esc(LANG==='zh'?o.x[2]:o.x[3])+'</h3><p>'+esc(pFillExample(LANG==='zh'?o.x[4]:o.x[5]).slice(0,110))+'…</p><button class="btn" data-ex="'+o.i+'">'+T('看成品示例','Finished example')+'</button><button class="btn btn2" data-tpl="'+o.i+'">'+T('填空版','Fill-in version')+'</button></div>').join('')||'<p>'+T('没找到','No match')+'</p>';
+   list.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const x=P_TEMPLATES[+b.dataset.ex];show(pFillExample(LANG==='zh'?x[4]:x[5]));window.scrollTo(0,document.body.scrollHeight)});
+   list.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{const x=P_TEMPLATES[+b.dataset.tpl];show(LANG==='zh'?x[4]:x[5]);window.scrollTo(0,document.body.scrollHeight)})};
+  el.querySelector('#q').oninput=draw;draw();
+ };
+})();
+/* optimize: one-step 3 finished versions */
+(function(){const t=TOOLS.find(x=>x.id==='prompt-optimize');if(!t)return;
+ t.dz='一键出标准版+精简版+英文版成品';t.de='Standard + short + English, ready to paste';
+ const orig=t.run;
+ t.run=function(el){orig(el);
+  const btn=el.querySelector('#go'),out=el.querySelector('.out');
+  const old=btn.onclick;
+  btn.onclick=()=>{old();const idea=(el.querySelector('#idea').value||'').trim();
+   out.textContent+='\n\n——— '+T('精简版（直接粘贴）','Short version')+' ———\n'
+    +(LANG==='zh'?'你是资深专家。任务：'+idea+'。先结论后理由，配具体例子，不编造，结尾给行动清单，小标题+要点输出。'
+                 :'You are a senior expert. Task: '+idea+'. Conclusion first, concrete examples, invent nothing, end with actions, headings + bullets.')
+    +'\n\n——— English version ———\nYou are a senior expert. Task: '+pTranslate(idea,true)+'. Conclusion first, then reasoning with concrete examples. Flag uncertainty, invent nothing. End with next actions. Format: headings + bullets.'};
+ };
+})();
+/* image/video: multi-variant finished outputs */
+(function(){const t=TOOLS.find(x=>x.id==='prompt-image');if(!t)return;
+ t.dz='一次出标准/电影/爆款竖图三版成品';t.de='Three ready variants at once';
+ const orig=t.run;t.run=function(el){orig(el);const btn=el.querySelector('#go'),out=el.querySelector('.out');const old=btn.onclick;
+  btn.onclick=()=>{old();const base=out.textContent.split('\n')[0].replace(/\s*--ar \S+/,'');
+   out.textContent+='\n\n——— '+T('电影感版','Cinematic')+' ———\n'+base+', anamorphic lens, film grain, dramatic color grading --ar 21:9'
+    +'\n\n——— '+T('爆款竖图版（抖音/小红书）','Viral vertical')+' ———\n'+base+', eye-catching, vibrant colors, subject fills frame, scroll-stopping composition --ar 3:4'};};
+})();
+(function(){const t=TOOLS.find(x=>x.id==='prompt-video');if(!t)return;
+ t.dz='一次出标准版+3秒钩子版成品';t.de='Standard + 3s-hook versions';
+ const orig=t.run;t.run=function(el){orig(el);const btn=el.querySelector('#go'),out=el.querySelector('.out');const old=btn.onclick;
+  btn.onclick=()=>{old();const base=out.textContent.split('\n')[0];
+   out.textContent+='\n\n——— '+T('3秒钩子版（短视频开头）','3s hook version')+' ———\n'+base.replace(/\d+ seconds/,'3 seconds')+', explosive opening frame, instant visual impact, fast zoom-in, loopable ending'};};
+})();
+/* new: student/worker one-step scenarios */
+const P_SCENES=[
+['学生','论文大纲','topic','请为论文题目“{x}”列大纲：研究问题、文献综述要点、3个论点及证据来源类型、研究方法、预期结论。标注每部分字数建议，不要编造具体文献。'],
+['学生','复习计划','科目','我要在7天内复习{x}，每天2小时。请排每日计划：知识点、练习题量、错题复盘、最后一天模拟考。按重要性排序。'],
+['学生','英语口语陪练','场景','你扮演英语口语教练，场景是{x}。每轮先纠正我上一句语法并给更自然说法，再用英文追问一个问题。难度中等，一次只问一个问题。先开始第一问。'],
+['学生','实习简历','经历','把我的经历“{x}”改成实习简历条目：STAR法则、动词开头、带量化结果，不编造数字，缺数据标注[待补]。给3个版本选。'],
+['学生','答辩PPT提纲','课题','为课题“{x}”做答辩PPT提纲（10页）：每页标题、3个要点、配图建议、讲稿一句话。最后预判3个老师提问及答法。'],
+['学生','读书报告','书名','写《{x}》读书报告框架：作者与背景、核心观点3条、印象最深的段落分析、与现实的联系、我的质疑。不要剧透式复述，要有观点。'],
+['学生','数学解题教练','题目','题目：{x}。不要直接给答案。先问我卡在哪一步，再给提示，逐步引导我自己解出。每步只给一个提示。'],
+['学生','选课/专业咨询','纠结项','我在{x}之间纠结。请从就业、兴趣、学习难度、转行成本四维对比，给决策表和你的推荐及理由，最后问我3个关键问题。'],
+['打工人','周报一键','本周事项','根据本周事项“{x}”写周报：完成成果（带数字）、进行中、下周计划、风险与需要的支持。领导30秒能看完，不要空话。'],
+['打工人','会议纪要','会议记录','把会议记录“{x}”整理成：决议、行动项（负责人/截止/验收）、待确认问题。没提到的不要编。'],
+['打工人','汇报PPT提纲','汇报主题','为“{x}”做汇报PPT提纲（8页）：结论先行，每页标题是观点句，配数据图表建议，最后一页要资源/决策。'],
+['打工人','工作邮件','邮件目的','写一封工作邮件，目的：{x}。主题行明确，正文150字内：背景一句、请求明确、截止时间、感谢。语气专业简洁，给2个版本。'],
+['打工人','述职报告','年度成果','根据年度成果“{x}”写述职提纲：核心成果3项（数据说话）、能力成长、不足与改进、明年计划。避免流水账。'],
+['打工人','数据分析','数据描述','分析这份数据：{x}。先讲趋势与异常，再给3个可能原因，最后给下一步验证动作。区分事实与推测，不编造。'],
+['打工人','方案策划','项目','为“{x}”写策划方案：目标、人群、玩法/流程、预算分配、时间表、风险预案、验收指标。要可落地，不要口号。'],
+['打工人','难沟通话术','沟通场景','帮我写一段话，场景：{x}。先肯定、再讲事实影响、再提具体请求。给温和版和直接版，坚定但不伤关系。']
+];
+TOOLS.push(
+{id:'prompt-scene',cat:'prompt',ic:'🎓',zh:'学生打工人一键成品',en:'Student & Worker One-Step',dz:'16个中文场景，填一句直接出成品',de:'16 scenarios, one line in, finished prompt out',run(el){
+ el.innerHTML=pField(T('选场景','Scenario'),'<select id="scene">'+P_SCENES.map((s,i)=>'<option value="'+i+'">'+s[0]+' · '+s[1]+'</option>').join('')+'</select>')
+ +pField(T('填你的内容','Your input'),'<input id="x" placeholder="'+T('例：人工智能对就业的影响 / 上线了工具站60个工具','e.g. your topic or items')+'">')
+ +'<button class="btn" id="go">'+T('一键出成品','Generate finished prompt')+'</button><p style="color:#5b7a72;font-size:13px">'+T('生成的是可直接粘贴给AI的成品提示词，不是空模板。','Output is a ready-to-paste prompt, not a blank template.')+'</p>';
+ const show=pOut(el);
+ el.querySelector('#go').onclick=()=>{const s=P_SCENES[+el.querySelector('#scene').value];
+  const x=el.querySelector('#x').value.trim()||('（'+s[2]+'）');
+  show(s[3].split('{x}').join(x))};}},
+{id:'prompt-game',cat:'prompt',ic:'🎮',zh:'游戏提示词一键',en:'Game Prompt One-Step',dz:'角色/Boss/场景/UI/特效出图成品',de:'Character/Boss/scene/UI/FX prompts',run(el){
+ el.innerHTML=pField(T('类型','Type'),pSel('type',[['char','角色立绘','Character'],['boss','Boss','Boss'],['scene','游戏场景','Scene'],['ui','UI图标','UI icon'],['fx','技能特效','Skill FX'],['item','道具装备','Item']]))
+ +pField(T('主题描述（中文也行）','Theme'),'<input id="x" placeholder="'+T('例：哥特教堂圣骑士 / 像素修仙弟子','e.g. gothic paladin / pixel cultivator')+'">')
+ +pField(T('画风','Style'),pSel('style',[['detailed pixel art, game sprite','像素风','Pixel art'],['anime game art, cel shading','动漫游戏风','Anime game'],['dark fantasy, painterly','暗黑写实','Dark fantasy'],['cute chibi game art','Q版可爱','Chibi'],['Chinese ink style game art','国风水墨','Ink style']]))
+ +'<button class="btn" id="go">'+T('一键出成品','Generate')+'</button>';
+ const show=pOut(el);
+ el.querySelector('#go').onclick=()=>{const type=pVal(el,'type'),style=pVal(el,'style');
+  const subj=pTranslate(el.querySelector('#x').value.trim()||'game hero',true);
+  const spec={char:'full body character design, dynamic pose, transparent background, character sheet style',
+   boss:'giant boss monster, intimidating scale, dramatic pose, transparent background, boss design sheet',
+   scene:'game environment concept art, layered depth, playable area in center, no characters',
+   ui:'single game UI icon, centered, clean silhouette, transparent background, readable at small size',
+   fx:'skill effect sprite, glowing energy, transparent background, game VFX, dynamic burst',
+   item:'single game item icon, centered, transparent background, inventory icon style'}[type];
+  show(T('英文成品（直接粘贴生图）','English prompt (paste-ready)')+':\n'+subj+', '+spec+', '+style+', ultra-detailed, sharp silhouette, vibrant colors --ar '+(type==='scene'?'16:9':'1:1')
+   +'\n\n'+T('负面词','Negative')+': blurry, deformed hands, extra limbs, watermark, text, low quality, messy background'
+   +'\n\n'+T('中文说明：已按游戏用途加透明底/剪影/尺寸要求，生成后抠图即可入游戏。','Note: transparent background and silhouette requirements included for direct game use.'))};}}
+);
+</script>
+<script>
 function render(){
  document.getElementById('langBtn').textContent=LANG==='zh'?'EN':'中文';
  document.getElementById('count').textContent=TOOLS.length+T(' 个工具',' tools');
@@ -165,7 +579,7 @@ function render(){
  <div class="drop" id="drop">📂 ${T('拖文件到这里，自动推荐工具（或点击选择）','Drop a file here for tool suggestions')}</div>
  <input class="search" id="q" placeholder="🔍 ${T('搜索工具，如 PDF / 压缩 / 二维码','Search tools, e.g. PDF / compress / QR')}" value="${esc(Q)}">
  <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]}</button>`).join('')}</div></section>
- <section class="grid">${list.map(t=>`<div class="card" onclick="location.hash='${t.id}'"><div class="ic">${t.ic}</div><h3>${LANG==='zh'?t.zh:t.en}</h3><p>${LANG==='zh'?t.dz:t.de}</p>${t.cat==='cn'?'<span class="tag">中文特色</span>':''}</div>`).join('')||'<p>'+T('没找到，换个关键词','No tools found')+'</p>'}</section>`;
+ <section class="grid">${list.map(t=>`<div class="card" onclick="location.hash='${t.id}'"><div class="ic">${t.ic}</div><h3>${LANG==='zh'?t.zh:t.en}</h3><p>${LANG==='zh'?t.dz:t.de}</p>${t.cat==='cn'?'<span class="tag">中文特色</span>':t.cat==='prompt'?'<span class="tag">✨ 提示词</span>':''}</div>`).join('')||'<p>'+T('没找到，换个关键词','No tools found')+'</p>'}</section>`;
  const q=document.getElementById('q');q.oninput=()=>{Q=q.value;const pos=q.selectionStart;render();const nq=document.getElementById('q');nq.focus();nq.setSelectionRange(pos,pos)};
  const drop=document.getElementById('drop');
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
