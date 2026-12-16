@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daya82.github.io/wentool/sitemap.xml
