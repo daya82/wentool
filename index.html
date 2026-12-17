@@ -517,6 +517,64 @@ input[type=range]{padding:0}
  .searchwrap .search{font-size:16px;padding:14px 16px}
 }
 
+
+/* ===== Jelly-style clean layout (original WenTool branding/copy) ===== */
+:root{--bg:#f6f6f1;--bg-solid:#f6f6f1;--glass:#fff;--glass-strong:#fff;--glass-soft:#efefe8;--glass-border:#deded4;--glass-highlight:none;--blur:none;--text:#161713;--text-2:#62665c;--accent:#0b7a6e;--accent-2:#e85d04;--shadow:0 8px 30px rgba(20,20,10,.08);--shadow-sm:none;--radius:16px;--radius-sm:12px;--input-bg:#fff;--out-bg:#f1f1ea}
+html[data-theme="dark"]{--bg:#12130f;--bg-solid:#12130f;--glass:#1c1e18;--glass-strong:#22241d;--glass-soft:#26281f;--glass-border:#34372c;--text:#f2f2ea;--text-2:#b6b9ab;--accent:#5eead4;--input-bg:#1c1e18;--out-bg:#191b15}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12130f;--bg-solid:#12130f;--glass:#1c1e18;--glass-strong:#22241d;--glass-soft:#26281f;--glass-border:#34372c;--text:#f2f2ea;--text-2:#b6b9ab;--accent:#5eead4;--input-bg:#1c1e18;--out-bg:#191b15}}
+body{background:var(--bg);background-attachment:scroll}
+header{background:var(--bg);backdrop-filter:none}
+.nav,.hero,.cats,.grid,.tool,.taskrow,.quick,.minirow,.glass-hero{max-width:1180px}
+.logo span{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.nav button,.theme-toggle{box-shadow:none;border-radius:10px;min-height:40px;padding:8px 14px}
+.trustbar{max-width:1180px;margin:auto;padding:14px 16px 0;display:flex;gap:18px;flex-wrap:wrap;color:var(--text-2);font-size:13px;font-weight:700}
+.trustbar b{color:var(--text)}
+.hero{text-align:left;padding:34px 16px 10px}
+.hero h1{font-size:clamp(42px,8vw,84px);line-height:.98;letter-spacing:-.045em;max-width:900px}
+.hero h1 em{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero p{margin:0;font-size:18px;max-width:760px}
+.searchwrap{max-width:1180px;margin:18px auto 0;padding:0 16px}
+.search{width:100%;max-width:none;margin:0;border-radius:14px;padding:18px 20px;box-shadow:none;border:2px solid var(--text);font-size:17px}
+.hotwords{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;color:var(--text-2);font-size:13px}
+.hotwords button{border:1px solid var(--glass-border);background:var(--glass);color:var(--text);border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:700}
+.drop{max-width:1180px;margin:22px auto 0;width:calc(100% - 32px);padding:42px 18px;border:2px dashed #a9ada0;border-radius:18px;background:transparent;box-shadow:none}
+.drop b{display:block;font-size:28px;color:var(--text);margin-bottom:6px}
+.cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;box-shadow:none;border-radius:99px;min-height:40px}
+.cats button.on{background:var(--text);color:var(--bg);box-shadow:none}
+.jsec{max-width:1180px;margin:auto;padding:34px 16px 6px}
+.jsec h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:0 0 6px}
+.jsec .sub{color:var(--text-2);margin:0 0 18px}
+.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quickgrid button{text-align:left;background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:16px;cursor:pointer;color:var(--text);font-size:16px;font-weight:800;min-height:64px}
+.quickgrid button:hover{border-color:var(--text)}
+.quickgrid small{display:block;color:var(--text-2);font-weight:600;margin-top:4px;font-size:13px}
+.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.toprow{display:flex;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--glass-border);cursor:pointer}
+.toprow:hover{background:var(--glass-soft)}
+.toprow .no{font-variant-numeric:tabular-nums;color:var(--text-2);font-weight:800;width:28px}
+.toprow b{flex:1}.toprow span{color:var(--text-2);font-size:13px}
+.taskchips{display:flex;gap:9px;flex-wrap:wrap}
+.taskchips button{border:1px solid var(--glass-border);background:var(--glass);color:var(--text);padding:11px 15px;border-radius:99px;cursor:pointer;font-weight:750}
+.catsec{max-width:1180px;margin:auto;padding:34px 16px 4px}
+.cathead{display:flex;align-items:baseline;gap:12px;border-top:2px solid var(--text);padding-top:18px}
+.cathead .idx{color:var(--text-2);font-weight:900}
+.cathead h2{font-size:32px;margin:0;letter-spacing:-.03em;flex:1}
+.cathead .n{color:var(--text-2);font-weight:700}
+.cathead button{border:0;background:none;color:var(--accent);font-weight:850;cursor:pointer;font-size:15px}
+.grid{padding:10px 0 20px;grid-template-columns:1fr 1fr;gap:0 36px}
+.card{background:transparent;border:0;border-bottom:1px solid var(--glass-border);border-radius:0;padding:14px 42px 14px 4px;box-shadow:none;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}
+.card:hover{transform:none;background:var(--glass-soft);box-shadow:none}
+.card .ic{font-size:22px;grid-row:span 2}
+.card h3{margin:0;font-size:16px;padding:0}
+.card p{font-size:13px;margin-top:2px}
+.card .tag{display:none}
+.resultbar{max-width:1180px;margin:auto;padding:24px 16px 0;font-size:22px;font-weight:900}
+.panel,.faq,.privacy{background:var(--glass);box-shadow:none}
+.glass-hero,.taskrow{display:none}
+footer{color:var(--text-2)}
+@media(max-width:760px){.quickgrid{grid-template-columns:1fr 1fr}.topgrid,.grid{grid-template-columns:1fr}.hero{padding-top:22px}.drop{padding:30px 14px}.nav{gap:8px}.nav .navlink{display:none}#count{display:none}}
 </style></head><body>
 <header><div class="nav"><div class="logo" onclick="goHome()">Wen<span>Tool</span> 文工具</div><div id="count"></div><button onclick="CAT='image';Q='';location.hash='';render()">🖼️ 图片</button><a class="navlink" href="https://daya82.github.io/wenpic-cloud/" target="_blank" rel="noopener">☁️ WenPic</a><button onclick="toggleTheme()" id="themeBtn" aria-label="theme">🌙</button><button onclick="toggleLang()" id="langBtn">EN</button></div></header>
 <main id="app"></main>
@@ -2683,8 +2741,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = WT_PROMPT_
 const SYN={'万星':'github-top','星榜':'github-top','排行榜':'github-top','github':'github-top','开源':'github-top','仓库':'github-top','拼图':'拼接','长图':'拼接','九宫格':'拼接 分割','切图':'分割','拼贴':'拼贴 拼接','批量':'批量','调色':'调色 滤镜','表情包':'加字','水印':'水印','证件照':'指定KB 压缩','二维码':'二维码','翻译':'翻译','生图':'生图 ai-image'};
 function cardHTML(t){return '<div class="card" onclick="location.hash=\''+t.id+'\'"><div class="ic">'+t.ic+'</div><h3>'+(LANG==='zh'?t.zh:t.en)+'</h3><p>'+(LANG==='zh'?t.dz:t.de)+'</p>'+(t.cat==='cn'?'<span class="tag">中文特色</span>':t.cat==='prompt'?'<span class="tag">✨ 提示词</span>':t.cat==='image'?'<span class="tag">🖼️ 图片</span>':'')+'<span class="fav-star" onclick="toggleFav(\''+t.id+'\',event)">'+(FAV().includes(t.id)?'⭐':'☆')+'</span></div>'}
 function homeGrid(list){
- if(CAT==='all'&&!Q){return CATS.slice(1).map(c=>{const items=TOOLS.filter(t=>t.cat===c[0]);if(!items.length)return '';
-  return '<section class="catsec"><div class="cathead"><h2>'+(LANG==='zh'?c[1]:c[2])+'</h2><span class="n">'+items.length+' '+T('个','tools')+'</span><button onclick="CAT=\''+c[0]+'\';render();window.scrollTo(0,0)">'+T('只看这一类 →','View category →')+'</button></div><div class="grid">'+items.map(cardHTML).join('')+'</div></section>'}).join('')}
+ if(CAT==='all'&&!Q){return CATS.slice(1).map((c,ci)=>{const items=TOOLS.filter(t=>t.cat===c[0]);if(!items.length)return '';
+  return '<section class="catsec"><div class="cathead"><span class="idx">'+String(ci+1).padStart(2,'0')+'</span><h2>'+(LANG==='zh'?c[1]:c[2])+'</h2><span class="n">'+items.length+' '+T('个工具','tools')+'</span><button onclick="CAT=\''+c[0]+'\';render();window.scrollTo(0,0)">'+T('全部 →','All →')+'</button></div><div class="grid">'+items.map(cardHTML).join('')+'</div></section>'}).join('')}
  return '<div class="resultbar">'+list.length+' '+T('个工具','tools')+(Q?' · “'+esc(Q)+'”':'')+'</div><section class="grid">'+(list.map(cardHTML).join('')||'<p>'+T('没找到，换个关键词，如 拼接 / 压缩 / PDF','No tools found — try stitch / compress / PDF')+'</p>')+'</section>';
 }
 function render(){
@@ -2701,22 +2759,24 @@ function render(){
   tool.run(document.getElementById('panel'));window.scrollTo(0,0);return}
  document.title='WenTool 文工具 — '+TOOLS.length+' Free Tools';
  const qq=(Q+' '+(SYN[Q]||'')).toLowerCase();const list=TOOLS.filter(t=>(CAT==='all'||t.cat===CAT)&&(!Q||qq.split(' ').some(w=>w&&(t.id+' '+t.zh+t.en+t.dz+t.de).toLowerCase().includes(w))));
- app.innerHTML=`<section class="hero"><h1>${T('免费工具，<em>文件不上传</em>','Free tools. <em>Files never uploaded.</em>')}</h1>
- <p>${T(TOOLS.length+' 个工具 · 免注册 · 无水印 · 大学生和打工人收藏备用',''+TOOLS.length+' tools · No sign-up · No watermark · Bookmark this')}</p>
- <div class="trust"><span>✅ ${T('永久免费','Free forever')}</span><span>🔒 ${T('本地处理','Local processing')}</span><span>🚫 ${T('免注册','No sign-up')}</span></div>
- <div class="drop" id="drop">📂 ${T('拖文件到这里，自动推荐工具（或点击选择）','Drop a file here for tool suggestions')}</div>
- <div class="searchwrap"><input class="search" id="q" placeholder="🔍 ${T('搜工具：拼接 / 压缩 / PDF','Search: stitch / compress / PDF')}" value="${esc(Q)}"><div class="hotwords"><span>${T('热门','Hot')}</span><button onclick="location.hash='github-top'">⭐ ${T('GitHub万星榜','GitHub Top 5000')}</button>${['拼接','压缩','九宫格','PDF合并','二维码','提示词','生图','翻译'].map(w=>'<button onclick="Q=\''+w+'\';CAT=\'all\';render()">'+w+'</button>').join('')}</div></div>
- <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]} ${c[0]==='all'?TOOLS.length:TOOLS.filter(t=>t.cat===c[0]).length}</button>`).join('')}</div></section>
- <section class="taskrow">
- <button onclick="location.hash='img-stitch'"><b>🧵 ${T('拼图片','Stitch images')}</b><small>${T('长图 · 横拼 · 九宫格','Long image · grid')}</small></button>
- <button onclick="CAT='image';render()"><b>🖼️ ${T('处理图片','Image tools')}</b><small>${T('压缩 · 拼贴 · 分割 · 调色 · 加字','Compress · collage · split · adjust')}</small></button>
- <button onclick="CAT='pdf';render()"><b>📄 ${T('处理 PDF','PDF tools')}</b><small>${T('合并 · 分割 · 压缩 · 转图片','Merge · split · compress')}</small></button>
- <button onclick="location.hash='ai-arena'"><b>🤖 ${T('免费 AI','Free AI')}</b><small>${T('大模型竞技场 · 生图','Arena · image generation')}</small></button>
- </section>
- <section class="glass-hero" onclick="location.hash='ai-arena'"><div><h2>⚔️ ${T('免费大模型竞技场','Free AI Arena')}</h2><p>${T('免登录、免 key，打开直接聊。同一问题同时问多家免费大模型，并排比速度和质量。','No sign-up, no key. Ask several free models at once and compare speed and quality side by side.')}</p></div><span class="hero-cta">${T('开战 →','Enter →')}</span></section>
- <section class="glass-hero" onclick="CAT='prompt';render()"><div><h2>✨ ${T('提示词工坊','Prompt Workshop')}</h2><p>${T('16 个专业提示词工具：优化、评分、A/B、自检、视频/图片/游戏成品提示词。粗想法进去，成品出来。','16 pro prompt tools: optimize, score, A/B, eval, video/image/game prompts. Rough idea in, finished prompt out.')}</p></div><span class="hero-cta">${T('进入工坊 →','Open →')}</span></section>
- <section class="quick">${['img-stitch','img-collage','ai-arena','ai-image','img-to-kb','img-compress','pdf-merge','pdf-split','dev-qr','dev-password','txt-count','prompt-optimize','u-length','dev-json','u-invoice','img-convert'].map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')}</section>
- ${(()=>{const fav=FAV(),rec=JSON.parse(localStorage.getItem('wt-recent')||'[]');const row=(ids,title)=>ids.length?'<section class="minirow"><h3>'+title+'</h3><div class="quick">'+ids.map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')+'</div></section>':'';return row(fav,'⭐ '+T('我的收藏','Favorites'))+row(rec,'🕘 '+T('最近使用','Recent'))})()}
+ const byId=id=>TOOLS.find(x=>x.id===id);
+ const qbtn=id=>{const t=byId(id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'<small>'+(LANG==='zh'?t.dz:t.de)+'</small></button>':''};
+ const topIds=['img-stitch','img-to-kb','img-compress','pdf-merge','ai-arena','ai-image','prompt-optimize','img-collage','pdf-compress','dev-password','dev-qr','img-convert','txt-count','u-invoice','dev-json','img-split','pdf-split','biz-receipt','dev-color','dev-regex'];
+ const common=[['JPG 转 PNG','img-convert'],['图片拼长图','img-stitch'],['九宫格切图','img-split'],['压到 50KB','img-to-kb'],['PDF 转图片','pdf-img'],['图片转 PDF','img-pdf'],['合并 PDF','pdf-merge'],['免费生图','ai-image'],['提示词优化','prompt-optimize'],['二维码','dev-qr']];
+ const fav=FAV(),rec=JSON.parse(localStorage.getItem('wt-recent')||'[]');
+ const mine=[...new Set([...fav,...rec])].slice(0,8);
+ const homeExtra=(!Q&&CAT==='all')?`
+ <section class="jsec"><h2>${T('快捷入口','Quick actions')}</h2><p class="sub">${T('最常用的先放这里，点开直接用。','The everyday tools first. Tap and go.')}</p><div class="quickgrid">${['img-stitch','img-compress','img-convert','pdf-merge','pdf-split','pdf-compress','ai-arena','ai-image','prompt-optimize','dev-password','dev-qr','txt-count'].map(qbtn).join('')}</div></section>
+ <section class="jsec"><h2>${T('你的工具','Your tools')}</h2><p class="sub">${mine.length?T('收藏和最近使用，只存在这台设备。','Favorites and recent tools, stored only on this device.'):T('点任意工具右边的 ☆ 收藏，下次在这里直接打开。','Tap ☆ on any tool to pin it here.')}</p>${mine.length?'<div class="quickgrid">'+mine.map(qbtn).join('')+'</div>':''}</section>
+ <section class="jsec"><h2>${T('最常用 Top 20','Most used Top 20')}</h2><p class="sub">${T('按日常刚需排序：图片、PDF、免费 AI、提示词优先。','Everyday essentials first: images, PDF, free AI, prompts.')}</p><div class="topgrid">${topIds.map((id,i)=>{const t=byId(id);const c=CATS.find(x=>x[0]===t.cat);return '<div class="toprow" onclick="location.hash=\''+id+'\'"><span class="no">'+String(i+1).padStart(2,'0')+'</span><b>'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</b><span>'+(LANG==='zh'?c[1]:c[2])+'</span></div>'}).join('')}</div></section>
+ <section class="jsec"><h2>${T('常见任务','Common tasks')}</h2><p class="sub">${T('不用想工具名，按你要做的事点。','Skip the tool names. Tap the job.')}</p><div class="taskchips">${common.map(x=>'<button onclick="location.hash=\''+x[1]+'\'">'+x[0]+'</button>').join('')}</div></section>`:'';
+ app.innerHTML=`<div class="trustbar"><span>● <b>${T('在浏览器里运行','Runs in your browser')}</b></span><span>${TOOLS.length} ${T('个免费工具','free tools')}</span><span>${T('免注册 · 无水印 · 文件不上传','No sign-up · No watermark · Files never uploaded')}</span></div>
+ <section class="hero"><h1>${T('你要的工具，<em>都在浏览器里。</em>','Every tool you need, <em>right here.</em>')}</h1>
+ <p>${T('图片、PDF、提示词、文本、开发和日常小工具，本地处理，文件不离开这台设备。收藏这一页，下次直接用。','Images, PDFs, prompts, text, code and everyday tools — processed locally, files never leave this device. Bookmark this page.')}</p></section>
+ <div class="searchwrap"><input class="search" id="q" placeholder="🔍 ${T('搜工具：拼接 / 压缩 / PDF / 提示词','Search: stitch / compress / PDF / prompts')}" value="${esc(Q)}"><div class="hotwords"><span>${T('热门','Hot')}</span><button onclick="location.hash='github-top'">⭐ ${T('GitHub万星榜','GitHub Top 5000')}</button>${['拼接','压缩','九宫格','PDF合并','二维码','提示词','生图','翻译'].map(w=>'<button onclick="Q=\''+w+'\';CAT=\'all\';render()">'+w+'</button>').join('')}</div></div>
+ <div class="drop" id="drop"><b>${T('把文件拖到这里','Drop anything here')}</b>${T('图片自动去压缩，PDF 自动去合并。文件不离开这台设备。或点击选择。','Images go to compression, PDFs to merge. Nothing leaves this device. Or tap to pick.')}</div>
+ <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]} ${c[0]==='all'?TOOLS.length:TOOLS.filter(t=>t.cat===c[0]).length}</button>`).join('')}</div>
+ ${homeExtra}
  ${homeGrid(list)}
  <section class="tool" style="padding-top:0">${adSlot()}
  <div class="faq"><h3>FAQ</h3>
@@ -2725,7 +2785,7 @@ function render(){
  <details><summary>${T('图片能压到 1KB 吗？','Can I compress an image to 1KB?')}</summary><p>${T('滑杆从 1KB 起。压不到时会降尺寸并提示实际大小，太小会糊，证件照建议 20-50KB。','The slider starts at 1KB. If unreachable it downscales and reports the real size; ID photos work best at 20-50KB.')}</p></details>
  </div></section>`;
  const q=document.getElementById('q');q.oninput=()=>{Q=q.value;const pos=q.selectionStart;render();const nq=document.getElementById('q');nq.focus();nq.setSelectionRange(pos,pos)};
- const drop=document.getElementById('drop');
+ const drop=document.getElementById('drop');drop.onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0];if(!f)return;location.hash=f.type==='application/pdf'?'pdf-merge':'img-compress'};inp.click()};
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
  drop.ondragleave=()=>drop.classList.remove('over');
  drop.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;
