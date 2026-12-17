@@ -522,7 +522,7 @@ const AI_PROVIDERS=[
 {id:'kilo',name:'Kilo Auto Free',model:'kilo-auto/free',url:'https://ai-gateway.kilo.ai/api/v1/chat/completions',kind:'oai',
  limitZh:'200次/小时/IP，免登录免key',limitEn:'200 req/hr/IP, no sign-up, no key',
  privZh:'⚠️ 免费模型可能记录提示词并用于改进/训练，勿发隐私',privEn:'⚠️ Free models may log prompts for training. No private data.'},
-{id:'pollinations',name:'Pollinations Classic',model:'classic',url:'https://text.pollinations.ai/',kind:'get',
+{id:'pollinations',name:'Pollinations Classic',model:'openai-fast',url:'https://text.pollinations.ai/openai',kind:'oai',
  limitZh:'100次/天/IP，45秒间隔，免登录免key',limitEn:'100/day/IP, 45s apart, no sign-up, no key',
  privZh:'提示词发往第三方服务器，勿发隐私',privEn:'Prompts go to a third-party server. No private data.'},
 {id:'horde',name:'AI Horde (Llama 3.2 3B)',model:'koboldcpp/Llama-3.2-3B-Instruct',url:'https://oai.aihorde.net/v1/chat/completions',kind:'oai',key:'0000000000',
@@ -534,21 +534,33 @@ const AI_PROVIDERS=[
 ];
 async function aiAsk(p,prompt,signal){
  const t0=performance.now();
- if(p.kind==='get'){
-  const r=await fetch(p.url+encodeURIComponent(prompt),{signal});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const txt=await r.text();
-  return {text:txt.trim(),ms:performance.now()-t0,model:'Pollinations Classic'};
- }
  const headers={'Content-Type':'application/json'};
  if(p.key)headers['Authorization']='Bearer '+p.key;
- const r=await fetch(p.url,{method:'POST',headers,signal,body:JSON.stringify({model:p.model,messages:[{role:'user',content:prompt}],max_tokens:800})});
- if(!r.ok)throw new Error('HTTP '+r.status+(r.status===429?T(' 限流了',' rate limited'):''));
- const j=await r.json();
- const m=j.choices&&j.choices[0]&&j.choices[0].message||{};
- const txt=(m.content||'').trim();
- if(!txt)throw new Error(T('空回复','Empty reply'));
- return {text:txt,ms:performance.now()-t0,model:j.model||p.model};
+ // Reasoning free models (Kilo) burn max_tokens on reasoning first: 800 often leaves empty content.
+ const budgets=p.id==='kilo'?[2500,5000]:[1200,1200];
+ let lastErr=null;
+ for(let attempt=0;attempt<budgets.length;attempt++){
+  const maxTokens=budgets[attempt];
+  const payload={model:p.model,messages:[{role:'user',content:prompt}],max_tokens:maxTokens};
+  if(p.id==='kilo')payload.reasoning={effort:'low',exclude:true};
+  const r=await fetch(p.url,{method:'POST',headers,signal,body:JSON.stringify(payload)});
+  if(!r.ok){
+   let detail='';try{const ej=await r.json();detail=(ej.error&&ej.error.message)||ej.message||''}catch(e){}
+   // Pollinations Classic upstream alias mapping intermittently 400s; one retry often lands on a healthy route.
+   if(p.id==='pollinations'&&r.status===400&&attempt===0){await new Promise(s=>setTimeout(s,4000));continue}
+   if(r.status===402||r.status===429)throw new Error(T('限流了，稍等再试','Rate limited, wait and retry')+(detail?'（'+detail.slice(0,120)+'）':''));
+   if(p.id==='pollinations'&&r.status===400)throw new Error(T('Pollinations 上游暂时故障，稍后再试','Pollinations upstream temporarily broken, retry later'));
+   throw new Error('HTTP '+r.status+(detail?' '+detail.slice(0,120):''));
+  }
+  const j=await r.json();
+  const m=j.choices&&j.choices[0]&&j.choices[0].message||{};
+  let c=m.content||'';
+  if(Array.isArray(c))c=c.map(x=>x.text||x.content||'').join('');
+  const txt=String(c).trim();
+  if(txt)return {text:txt,ms:performance.now()-t0,model:j.model||p.model};
+  lastErr=new Error(T('空回复','Empty reply'));
+ }
+ throw lastErr||new Error(T('空回复','Empty reply'));
 }
 function aiArena(el){
  const pre=localStorage.getItem('wt-arena-prompt')||'';
