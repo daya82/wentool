@@ -1,0 +1,42 @@
+name: Update GitHub Top 5000
+on:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: update-github-top
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Top 5000 (fails without touching old data)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch_github_top.py
+      - name: Validate data
+        run: |
+          python3 - <<'PY'
+          import json
+          meta=json.load(open('data/gh-meta.json')); rows=[]
+          for i in range(1,6): rows+=json.load(open(f'data/gh-{i}.json'))
+          assert meta['total']==5000 and len(rows)==5000, (meta,len(rows))
+          assert len({r['n'] for r in rows})==5000, 'duplicates'
+          assert all(rows[i]['s']>=rows[i+1]['s'] for i in range(4999)), 'not sorted'
+          print('OK',meta)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "data: update GitHub Top 5000 $(date -u +%F)"
+            git push
+          fi
