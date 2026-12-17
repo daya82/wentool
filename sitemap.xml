@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://daya82.github.io/wentool/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://daya82.github.io/wentool/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/img-compress/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/img-to-kb/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/img-convert/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/pdf-merge/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/pdf-compress/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/img-pdf/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/pdf-img/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/dev-qr/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/txt-count/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/dev-base64/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/dev-uuid/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/dev-password/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/dev-timestamp/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/u-bmi/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/ai-image/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://daya82.github.io/wentool/tools/ai-arena/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
