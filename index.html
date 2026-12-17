@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WenTool 文工具 — 151个免费工具，文件不上传 | 151 Free Tools, Files Never Uploaded</title>
-<meta name="description" content="WenTool 文工具：151个免费在线工具，图片压缩到指定KB、PDF、提示词工坊、文本与开发工具。免注册、无水印、文件本地处理不上传。151 free tools, no sign-up, files never uploaded.">
+<title>WenTool 文工具 — 153个免费工具，文件不上传 | 153 Free Tools, Files Never Uploaded</title>
+<meta name="description" content="WenTool 文工具：153个免费在线工具，图片压缩到指定KB、PDF、提示词工坊、文本与开发工具。免注册、无水印、文件本地处理不上传。153 free tools, no sign-up, files never uploaded.">
 <meta name="theme-color" content="#7c6cf0">
 <link rel="canonical" href="https://daya82.github.io/wentool/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="WenTool 文工具">
-<meta property="og:title" content="WenTool 文工具 — 151个免费工具，文件不上传">
+<meta property="og:title" content="WenTool 文工具 — 153个免费工具，文件不上传">
 <meta property="og:description" content="图片压到指定KB、PDF、提示词工坊、文本开发工具，免注册无水印，本地处理。">
 <meta property="og:url" content="https://daya82.github.io/wentool/">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="WenTool 文工具 — 151 Free Tools">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="WenTool 文工具 — 153 Free Tools">
 <meta name="twitter:description" content="Free tools, files never uploaded. No sign-up, no watermark.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WenTool 文工具","url":"https://daya82.github.io/wentool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"151 free bilingual online tools. Files are processed locally in the browser and never uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WenTool 文工具","url":"https://daya82.github.io/wentool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"153 free bilingual online tools. Files are processed locally in the browser and never uploaded."}</script>
 <script>try{var _t=localStorage.getItem("wt-theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script><style>
 /* ==========================================================================
    WenTool — iOS 26 毛玻璃 UI 片段 (glass.css)
@@ -479,7 +479,7 @@ footer{
 </style></head><body>
 <header><div class="nav"><div class="logo" onclick="goHome()">Wen<span>Tool</span> 文工具</div><div id="count"></div><a class="navlink" href="https://daya82.github.io/wenpic-cloud/" target="_blank" rel="noopener">☁️ WenPic</a><button onclick="toggleTheme()" id="themeBtn" aria-label="theme">🌙</button><button onclick="toggleLang()" id="langBtn">EN</button></div></header>
 <main id="app"></main>
-<footer><div class="privacy"><b>隐私说明 Privacy</b>：工具在你的浏览器本地运行，文件不上传服务器；翻译工具的整句翻译会发送到免费翻译接口，敏感内容请勿使用。广告/赞助位会明确标注 Sponsored。Tools run locally; files never leave your browser. Whole-sentence translation sends text to a free translation API — avoid sensitive content. Sponsored slots are labeled.</div>WenTool · Free forever · No sign-up · Files never leave your browser<br>永久免费 · 免注册 · 文件不上传，本地处理 · <a href="https://daya82.github.io/wenpic-cloud/" target="_blank" rel="noopener">WenPic 私密云盘</a></footer>
+<footer><div class="privacy"><b>隐私说明 Privacy</b>：工具在你的浏览器本地运行，文件不上传服务器；翻译工具的整句翻译会发送到免费翻译接口，敏感内容请勿使用。广告/赞助位会明确标注 Sponsored。Tools run locally; files never leave your browser. Whole-sentence translation and the Free AI Arena send your text to third-party free APIs — avoid sensitive content. Sponsored slots are labeled.</div>WenTool · Free forever · No sign-up · Files never leave your browser<br>永久免费 · 免注册 · 文件不上传，本地处理 · <a href="https://daya82.github.io/wenpic-cloud/" target="_blank" rel="noopener">WenPic 私密云盘</a></footer>
 <script>
 const LIBS={pdflib:'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',pdfjs:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',qr:'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',jszip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'};
 const _libP={};
@@ -493,7 +493,7 @@ let CAT='all',Q='';
 const T=(zh,en)=>LANG==='zh'?zh:en;
 function toggleLang(){LANG=LANG==='zh'?'en':'zh';localStorage.setItem('wt-lang',LANG);render()}
 function goHome(){location.hash='';render()}
-const CATS=[['all','全部','All'],['prompt','✨提示词','✨Prompts'],['image','图片','Images'],['pdf','PDF','PDF'],['text','文本','Text'],['dev','开发','Dev'],['util','实用','Utility'],['design','设计','Design'],['data','数据','Data'],['business','商业','Business'],['social','社交','Social'],['security','安全','Security'],['files','文件','Files'],['cn','中文特色','Chinese']];
+const CATS=[['all','全部','All'],['ai','🤖免费大模型','🤖Free AI'],['prompt','✨提示词','✨Prompts'],['image','图片','Images'],['pdf','PDF','PDF'],['text','文本','Text'],['dev','开发','Dev'],['util','实用','Utility'],['design','设计','Design'],['data','数据','Data'],['business','商业','Business'],['social','社交','Social'],['security','安全','Security'],['files','文件','Files'],['cn','中文特色','Chinese']];
 const FAV=()=>JSON.parse(localStorage.getItem('wt-fav')||'[]');
 function toggleFav(id,e){e.stopPropagation();let f=FAV();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('wt-fav',JSON.stringify(f));render()}
 function markRecent(id){let r=JSON.parse(localStorage.getItem('wt-recent')||'[]').filter(x=>x!==id);r.unshift(id);localStorage.setItem('wt-recent',JSON.stringify(r.slice(0,8)))}
@@ -517,7 +517,96 @@ function pdfTool(el,fn,multi){el.innerHTML=`<input type="file" accept="applicati
  inp.onchange=async()=>{if(!inp.files.length)return;res.innerHTML=T('处理中…','Working…');try{const r=fn([...inp.files],res,extra);res.innerHTML='';await r}catch(e){res.innerHTML='<div class="out">'+esc(e.message)+'</div>'}};return{extra,res}}
 </script>
 <script>
+/* ===== Free AI Arena: no-login providers, browser-direct, official anonymous tiers only ===== */
+const AI_PROVIDERS=[
+{id:'kilo',name:'Kilo Auto Free',model:'kilo-auto/free',url:'https://ai-gateway.kilo.ai/api/v1/chat/completions',kind:'oai',
+ limitZh:'200次/小时/IP，免登录免key',limitEn:'200 req/hr/IP, no sign-up, no key',
+ privZh:'⚠️ 免费模型可能记录提示词并用于改进/训练，勿发隐私',privEn:'⚠️ Free models may log prompts for training. No private data.'},
+{id:'pollinations',name:'Pollinations Classic',model:'classic',url:'https://text.pollinations.ai/',kind:'get',
+ limitZh:'100次/天/IP，45秒间隔，免登录免key',limitEn:'100/day/IP, 45s apart, no sign-up, no key',
+ privZh:'提示词发往第三方服务器，勿发隐私',privEn:'Prompts go to a third-party server. No private data.'},
+{id:'horde',name:'AI Horde (Llama 3.2 3B)',model:'koboldcpp/Llama-3.2-3B-Instruct',url:'https://oai.aihorde.net/v1/chat/completions',kind:'oai',key:'0000000000',
+ limitZh:'匿名可用，志愿者GPU排队，繁忙时慢',limitEn:'Anonymous, volunteer GPUs, slow at peak',
+ privZh:'⚠️ 志愿者机器处理，技术上可看到提示词，当公开论坛发',privEn:'⚠️ Volunteer machines process prompts and can technically see them.'},
+{id:'ovh',name:'OVHcloud (Qwen3.5 9B)',model:'Qwen3.5-9B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',kind:'oai',
+ limitZh:'匿名2次/分钟/模型，限流严',limitEn:'Anonymous 2 req/min/model, strict limits',
+ privZh:'官方称数据不存储、不训练，欧盟托管',privEn:'Provider says data not stored or trained on, EU hosted.'}
+];
+async function aiAsk(p,prompt,signal){
+ const t0=performance.now();
+ if(p.kind==='get'){
+  const r=await fetch(p.url+encodeURIComponent(prompt),{signal});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const txt=await r.text();
+  return {text:txt.trim(),ms:performance.now()-t0,model:'Pollinations Classic'};
+ }
+ const headers={'Content-Type':'application/json'};
+ if(p.key)headers['Authorization']='Bearer '+p.key;
+ const r=await fetch(p.url,{method:'POST',headers,signal,body:JSON.stringify({model:p.model,messages:[{role:'user',content:prompt}],max_tokens:800})});
+ if(!r.ok)throw new Error('HTTP '+r.status+(r.status===429?T(' 限流了',' rate limited'):''));
+ const j=await r.json();
+ const m=j.choices&&j.choices[0]&&j.choices[0].message||{};
+ const txt=(m.content||'').trim();
+ if(!txt)throw new Error(T('空回复','Empty reply'));
+ return {text:txt,ms:performance.now()-t0,model:j.model||p.model};
+}
+function aiArena(el){
+ const pre=localStorage.getItem('wt-arena-prompt')||'';
+ el.innerHTML='<p style="color:var(--text-2)">'+T('免登录、免 key、免绑卡。同一问题同时问 4 家免费大模型，限流自动切换。⚠️ 文字会发往第三方接口，勿发隐私、密码、证件信息。','No sign-up, no key, no card. Ask 4 free models at once; rate limits fall back automatically. ⚠️ Text goes to third-party APIs — no private data.')+'</p>'
+ +'<textarea id="q" rows="4" placeholder="'+T('输入你的问题或提示词…','Type your question or prompt…')+'">'+esc(pre)+'</textarea>'
+ +'<div class="row"><button class="btn" id="battle">'+T('⚔️ 四家同台竞技','⚔️ Battle all 4')+'</button><button class="btn btn2" id="chat">'+T('💬 快速问一家（自动切换）','💬 Ask one (auto-fallback)')+'</button></div>'
+ +'<div id="res"></div>'
+ +'<h3>'+T('各家限额与隐私（2026-12-17 核查）','Limits & privacy (checked 2026-12-17)')+'</h3>'
+ +AI_PROVIDERS.map(p=>'<div class="out" style="margin:8px 0"><b>'+p.name+'</b> · '+(LANG==='zh'?p.limitZh:p.limitEn)+'<br>'+(LANG==='zh'?p.privZh:p.privEn)+'</div>').join('');
+ const res=el.querySelector('#res');
+ const card=(p,body)=>'<div class="out" style="margin:10px 0"><b>'+p.name+'</b><div class="ai-body">'+body+'</div></div>';
+ async function battle(){
+  const q=el.querySelector('#q').value.trim();if(!q)return;
+  res.innerHTML=AI_PROVIDERS.map(p=>card(p,T('思考中…','Thinking…'))).join('');
+  const cards=[...res.children];
+  await Promise.all(AI_PROVIDERS.map(async(p,i)=>{
+   const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),90000);
+   try{const r=await aiAsk(p,q,ctrl.signal);clearTimeout(to);
+    cards[i].querySelector('.ai-body').innerHTML='<div style="opacity:.7;font-size:12px">'+esc(r.model)+' · '+(r.ms/1000).toFixed(1)+'s · '+r.text.length+T('字',' chars')+'</div><div style="white-space:pre-wrap;margin-top:6px">'+esc(r.text)+'</div><button class="btn btn2 vote">'+T('👍 投它一票','👍 Vote')+'</button>';
+    cards[i].querySelector('.vote').onclick=e=>{const v=JSON.parse(localStorage.getItem('wt-arena-votes')||'{}');v[p.id]=(v[p.id]||0)+1;localStorage.setItem('wt-arena-votes',JSON.stringify(v));e.target.textContent='🏆 '+T('已投','Voted')+' ('+v[p.id]+')'};
+   }catch(e){clearTimeout(to);cards[i].querySelector('.ai-body').textContent='❌ '+(e.name==='AbortError'?T('超时','Timed out'):e.message)}
+  }));
+ }
+ async function chat(){
+  const q=el.querySelector('#q').value.trim();if(!q)return;
+  res.innerHTML=card(AI_PROVIDERS[0],T('思考中…','Thinking…'));
+  for(const p of AI_PROVIDERS){
+   const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),90000);
+   try{const r=await aiAsk(p,q,ctrl.signal);clearTimeout(to);
+    res.innerHTML='<div class="out"><b>'+p.name+'</b> <span style="opacity:.7;font-size:12px">'+esc(r.model)+' · '+(r.ms/1000).toFixed(1)+'s</span><div style="white-space:pre-wrap;margin-top:6px">'+esc(r.text)+'</div></div>';return;
+   }catch(e){clearTimeout(to);res.innerHTML=card(p,'❌ '+e.message+' → '+T('自动切换下一家…','falling back…'))}
+  }
+  res.innerHTML='<div class="out">'+T('四家都限流或超时了，等一分钟再试。','All providers rate-limited or timed out. Try again in a minute.')+'</div>';
+ }
+ el.querySelector('#battle').onclick=battle;
+ el.querySelector('#chat').onclick=chat;
+}
+function aiDirectory(el){
+ const rows=[
+  ['⚔️ Kilo Gateway','免登录','200次/小时/IP','可能训练','https://kilo.ai'],
+  ['⚔️ Pollinations Classic','免登录','100次/天/IP','第三方服务器','https://pollinations.ai'],
+  ['⚔️ AI Horde','免登录','志愿者排队','志愿者可见','https://aihorde.net'],
+  ['⚔️ OVHcloud AI Endpoints','免登录','2次/分钟/模型','称不存储不训练','https://www.ovhcloud.com/en/public-cloud/ai-endpoints/'],
+  ['Google Gemini API','需Google登录拿key','Flash免费，不绑卡','免费版用于改进产品','https://aistudio.google.com'],
+  ['Groq','需登录拿key','1000次/天，不绑卡','称不保留','https://console.groq.com'],
+  ['OpenRouter :free','需登录拿key','50次/天，不绑卡','视上游而定','https://openrouter.ai'],
+  ['Cloudflare Workers AI','需登录','10000 Neurons/天','见官方条款','https://developers.cloudflare.com/workers-ai/'],
+  ['SambaNova','需登录拿key','20次/天/模型','见官方条款','https://cloud.sambanova.ai']
+ ];
+ el.innerHTML='<p style="color:var(--text-2)">'+T('真免费官方渠道目录（2026-12-17 核查）。⚔️ 是免登录可直接在竞技场用的；其余需自己登录官网拿 key，我们不收集、不共享任何 key。','Verified free official channels (2026-12-17). ⚔️ works in the Arena with no sign-up; others need your own key from the official site. We never collect or share keys.')+'</p>'
+ +rows.map(r=>'<div class="out" style="margin:8px 0"><b>'+r[0]+'</b> · '+r[1]+' · '+r[2]+' · '+r[3]+'<br><a href="'+r[4]+'" target="_blank" rel="noopener">'+r[4]+'</a></div>').join('')
+ +'<button class="btn" onclick="location.hash=\'ai-arena\'">'+T('⚔️ 去竞技场免登录直接聊','⚔️ Open the no-sign-up Arena')+'</button>';
+}
+</script>
+<script>
 const TOOLS=[
+{id:'ai-arena',cat:'ai',ic:'⚔️',zh:'免费大模型竞技场',en:'Free AI Arena',dz:'免登录免key，四家大模型同台对比',de:'No sign-up, no key — 4 free models battle',run(el){aiArena(el)}},
+{id:'ai-directory',cat:'ai',ic:'🗂️',zh:'免费大模型目录',en:'Free AI Directory',dz:'全网真免费官方渠道与限额隐私',de:'Verified free AI channels, limits & privacy',run(el){aiDirectory(el)}},
 {id:'img-compress',cat:'image',ic:'🗜️',zh:'图片压缩',en:'Image Compressor',dz:'压缩 JPG/PNG 体积',de:'Shrink JPG/PNG files',run(el){imgTool(el,async(f,res)=>{const img=await loadImg(f);const c=document.createElement('canvas');const s=Math.min(1,1920/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await canvasBlob(c,'image/jpeg',.72);res.innerHTML=`<div class="out">${(f.size/1024).toFixed(0)}KB → ${(b.size/1024).toFixed(0)}KB</div>`;const btn=document.createElement('button');btn.className='btn';btn.textContent=T('下载','Download');btn.onclick=()=>dl(b,'wentool-compressed.jpg');res.append(btn)})}},
 {id:'img-to-kb',cat:'image',ic:'🎯',zh:'图片压到指定KB',en:'Compress Image to KB',dz:'滑杆1-500KB，报名证件照神器',de:'Exact KB size, from 1KB',run(el){
 el.innerHTML='<input type="file" accept="image/*"><label>'+T('目标大小','Target size')+' <b id="kbv">50</b> KB</label><input type="range" id="kb" min="1" max="500" value="50"><div class="row"><div><label>'+T('快捷','Presets')+'</label><select id="preset"><option value="">'+T('自定义','Custom')+'</option><option value="20">20KB '+T('证件照','ID photo')+'</option><option value="50">50KB</option><option value="100">100KB</option><option value="200">200KB</option></select></div><div><label>'+T('格式','Format')+'</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div></div><div class="res"></div><p style="font-size:13px;opacity:.75">'+T('尺寸不变优先；压不到目标会自动降尺寸并提示实际大小。压太小会糊，大照片建议≥50KB。私密存图用','Keeps dimensions first; downscales if needed and reports real size. Too small gets blurry. Store privately with')+' <a href="https://daya82.github.io/wenpic-cloud/" target="_blank" rel="noopener">WenPic ☁️</a></p>';
@@ -621,9 +710,10 @@ TOOLS.push(
 <script>
 /* WenTool Prompt Zone — original templates & rule-based generators, runs locally */
 function pOut(el){
-el.insertAdjacentHTML('beforeend','<button class="btn btn2 cp" type="button">'+T('复制结果','Copy result')+'</button><div class="out" aria-live="polite"></div>');
+el.insertAdjacentHTML('beforeend','<button class="btn btn2 cp" type="button">'+T('复制结果','Copy result')+'</button><button class="btn arena-send" type="button">'+T('⚔️ 送入大模型竞技场实测','⚔️ Test in AI Arena')+'</button><div class="out" aria-live="polite"></div>');
 const out=el.querySelector('.out');
 el.querySelector('.cp').onclick=()=>{navigator.clipboard.writeText(out.textContent);el.querySelector('.cp').textContent=T('已复制 ✓','Copied ✓')};
+el.querySelector('.arena-send').onclick=()=>{localStorage.setItem('wt-arena-prompt',out.textContent);location.hash='ai-arena'};
 return t=>{out.textContent=t};
 }
 function pField(label,inner){return '<label>'+label+'</label>'+inner}
@@ -1120,7 +1210,7 @@ TOOLS.push(
  const{extra,res}=imgTool(el,process,'image/*');
  extra.innerHTML='<label>'+T('边距(px)','Padding (px)')+'</label><input class="pad" type="number" value="48" min="0" max="300"><label>'+T('背景色','Background')+'</label><input class="bg" type="color" value="#0b7a6e" style="height:48px">';
  const demo=document.createElement('button');demo.className='btn';demo.textContent=T('▶ 示例截图一键演示','▶ Try demo screenshot');
- demo.onclick=async()=>{try{const c=document.createElement('canvas');c.width=800;c.height=500;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,800,500);x.fillStyle='#0b7a6e';x.fillRect(0,0,800,70);x.fillStyle='#12312b';x.font='bold 34px sans-serif';x.fillText('WenTool Dashboard',40,140);x.fillStyle='#e6f4f0';for(let i=0;i<3;i++)x.fillRect(40+i*250,190,220,150);x.fillStyle='#f97316';x.font='bold 44px sans-serif';x.fillText('151',70,280);x.fillText('76→151',300,280);x.fillText('$0',560,280);const f=new File([await canvasBlob(c,'image/png')],'demo.png',{type:'image/png'});res.innerHTML='';await process(f,res)}catch(e){res.innerHTML='<div class="out">'+esc(e.message)+'</div>'}};
+ demo.onclick=async()=>{try{const c=document.createElement('canvas');c.width=800;c.height=500;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,800,500);x.fillStyle='#0b7a6e';x.fillRect(0,0,800,70);x.fillStyle='#12312b';x.font='bold 34px sans-serif';x.fillText('WenTool Dashboard',40,140);x.fillStyle='#e6f4f0';for(let i=0;i<3;i++)x.fillRect(40+i*250,190,220,150);x.fillStyle='#f97316';x.font='bold 44px sans-serif';x.fillText('153',70,280);x.fillText('76→153',300,280);x.fillText('$0',560,280);const f=new File([await canvasBlob(c,'image/png')],'demo.png',{type:'image/png'});res.innerHTML='';await process(f,res)}catch(e){res.innerHTML='<div class="out">'+esc(e.message)+'</div>'}};
  extra.append(demo)}},
 {id:'img-svg-png',cat:'image',ic:'🧩',zh:'SVG 转 PNG',en:'SVG to PNG',dz:'矢量图按指定宽度导出 PNG',de:'Export SVG as PNG at chosen width',run(el){
  const process=async(f,res)=>{const width=Math.min(4096,Math.max(16,parseInt(extra.querySelector('input').value)||1024));const text=await f.text();let ratio=1;const vb=text.match(/viewBox\s*=\s*["']([\d.\s-]+)["']/);if(vb){const p=vb[1].trim().split(/\s+/).map(Number);if(p[2]>0&&p[3]>0)ratio=p[3]/p[2]}else{const wm=text.match(/\bwidth\s*=\s*["']([\d.]+)/),hm=text.match(/\bheight\s*=\s*["']([\d.]+)/);if(wm&&hm&&+wm[1]>0)ratio=+hm[1]/+wm[1]}
@@ -1197,7 +1287,7 @@ TOOLS.push(
   let pos=0;const parseBlock=indent=>{if(pos>=lines.length)return null;if(lines[pos].text.startsWith('- ')){const arr=[];while(pos<lines.length&&lines[pos].indent===indent&&lines[pos].text.startsWith('- ')){const rest=lines[pos].text.slice(2);pos++;if(rest.includes(': ')&&!rest.startsWith('"')){const obj={};const[k,v]=rest.split(/: (.*)/s);obj[k.trim()]=scalar(v||'');while(pos<lines.length&&lines[pos].indent>indent){const sub=parseBlock(lines[pos].indent);Object.assign(obj,sub)}arr.push(obj)}else arr.push(scalar(rest))}return arr}
    const obj={};while(pos<lines.length&&lines[pos].indent===indent&&!lines[pos].text.startsWith('- ')){const m=lines[pos].text.match(/^([^:]+):\s*(.*)$/);if(!m)throw new Error(T('YAML 格式有误：','Invalid YAML line: ')+lines[pos].text);const key=m[1].trim(),val=m[2];pos++;if(val===''){obj[key]=(pos<lines.length&&lines[pos].indent>indent)?parseBlock(lines[pos].indent):null}else obj[key]=scalar(val)}return obj};
   return JSON.stringify(parseBlock(lines[0].indent),null,2)},'name: WenTool');
- el.querySelector('textarea').value='name: WenTool\nversion: 151\nfree: true\ntags:\n  - pdf\n  - image\nowner:\n  name: Mason\n  city: Shenzhen'}},
+ el.querySelector('textarea').value='name: WenTool\nversion: 153\nfree: true\ntags:\n  - pdf\n  - image\nowner:\n  name: Mason\n  city: Shenzhen'}},
 {id:'dev-csv-json',cat:'dev',ic:'📊',zh:'CSV 转 JSON',en:'CSV to JSON',dz:'首行为字段名',de:'First row as keys',run(el){
  const parseCSV=s=>{const rows=[];let row=[],cell='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){cell+='"';i++}else if(c==='"')q=false;else cell+=c}else if(c==='"')q=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}if(cell!==''||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(c=>c.trim()!==''))};
  textTool(el,s=>{const rows=parseCSV(s);if(rows.length<2)throw new Error(T('请粘贴带表头的 CSV，至少两行','Paste CSV with a header row, at least 2 lines'));const head=rows[0].map(h=>h.trim());const num=v=>/^-?\d+(\.\d+)?$/.test(v.trim())?Number(v):v.trim();return JSON.stringify(rows.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,num(r[i]??'')]))),null,2)},'name,age');
@@ -1206,7 +1296,7 @@ TOOLS.push(
  textTool(el,s=>{let arr;try{arr=JSON.parse(s)}catch(e){throw new Error(T('JSON 格式有误：','Invalid JSON: ')+e.message)}if(!Array.isArray(arr)||!arr.length||typeof arr[0]!=='object')throw new Error(T('请输入对象数组，如 [{"a":1}]','Enter an array of objects, e.g. [{"a":1}]'));const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];const cell=v=>{const t=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};return keys.join(',')+'\n'+arr.map(o=>keys.map(k=>cell(o[k])).join(',')).join('\n')},'[{"name":"Alice"}]');
  el.querySelector('textarea').value='[{"name":"Alice","city":"Shenzhen","score":92},{"name":"Bob","city":"Beijing","score":85}]'}},
 {id:'dev-diff',cat:'dev',ic:'🔍',zh:'文本 Diff 对比',en:'Text Diff',dz:'逐行对比增删',de:'Line-by-line additions/removals',run(el){
- el.innerHTML='<label>'+T('原文 A','Original A')+'</label><textarea class="a">Hello WenTool\nFree tools\n76 tools\nNo sign-up</textarea><label>'+T('新文 B','New B')+'</label><textarea class="b">Hello WenTool\nFree tools forever\n151 tools\nNo sign-up\nFiles stay local</textarea><button class="btn">'+T('对比','Compare')+'</button><div class="out"></div>';
+ el.innerHTML='<label>'+T('原文 A','Original A')+'</label><textarea class="a">Hello WenTool\nFree tools\n76 tools\nNo sign-up</textarea><label>'+T('新文 B','New B')+'</label><textarea class="b">Hello WenTool\nFree tools forever\n153 tools\nNo sign-up\nFiles stay local</textarea><button class="btn">'+T('对比','Compare')+'</button><div class="out"></div>';
  el.querySelector('.btn').onclick=()=>{const A=el.querySelector('.a').value.split('\n'),B=el.querySelector('.b').value.split('\n');const dp=Array.from({length:A.length+1},()=>new Array(B.length+1).fill(0));for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);let i=0,j=0,add=0,del=0;const lines=[];while(i<A.length&&j<B.length){if(A[i]===B[j]){lines.push('  '+A[i]);i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){lines.push('- '+A[i]);del++;i++}else{lines.push('+ '+B[j]);add++;j++}}while(i<A.length){lines.push('- '+A[i]);del++;i++}while(j<B.length){lines.push('+ '+B[j]);add++;j++}
   el.querySelector('.out').innerHTML=esc(lines.join('\n'))+'\n\n<span style="color:#15803d">+ '+add+' '+T('行新增','added')+'</span> · <span style="color:#b91c1c">- '+del+' '+T('行删除','removed')+'</span>'}}},
 {id:'dev-cron',cat:'dev',ic:'⏲️',zh:'Cron 表达式说明',en:'Cron Expression Explainer',dz:'把 cron 翻译成人话',de:'Cron in plain words',run(el){
@@ -1230,11 +1320,11 @@ TOOLS.push(
  el.querySelector('textarea').value='png'}},
 {id:'dev-slug',cat:'dev',ic:'🔗',zh:'Slug 生成器',en:'Slug Generator',dz:'标题转 URL 友好短链',de:'Title to URL-friendly slug',run(el){
  textTool(el,s=>{if(!s.trim())throw new Error(T('请输入标题','Enter a title'));const base=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const slug=base.replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-+|-+$/g,'');const ascii=base.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return 'Slug: '+(slug||T('(无可用字符)','(no usable characters)'))+'\n'+T('纯英文版','ASCII only')+': '+(ascii||T('(无英文字符)','(no ASCII characters)'))+'\n'+T('下划线版','Underscore')+': '+slug.replace(/-/g,'_')},'Hello World');
- el.querySelector('textarea').value='Hello World! WenTool 151 免费工具 2026'}},
+ el.querySelector('textarea').value='Hello World! WenTool 153 免费工具 2026'}},
 {id:'dev-lorem',cat:'dev',ic:'📝',zh:'Lorem 占位文生成',en:'Lorem Ipsum Generator',dz:'生成占位段落',de:'Placeholder paragraphs',run(el){
  formTool(el,[[T('段落数','Paragraphs'),2],[T('每段句数','Sentences per paragraph'),3]],v=>{const paras=Math.min(20,Math.max(1,Math.round(v[0])||1)),sents=Math.min(20,Math.max(1,Math.round(v[1])||1));const words='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');const sentence=()=>{const n=8+Math.floor(Math.random()*8);const w=Array.from({length:n},()=>words[Math.floor(Math.random()*words.length)]);w[0]=w[0][0].toUpperCase()+w[0].slice(1);return w.join(' ')+'.'};return esc(Array.from({length:paras},()=>Array.from({length:sents},sentence).join(' ')).join('\n\n'))})}},
 {id:'dev-markdown',cat:'dev',ic:'⬇️',zh:'Markdown 预览',en:'Markdown Preview',dz:'实时渲染标题列表代码',de:'Render headings, lists, code',run(el){
- el.innerHTML='<textarea># WenTool 151\n\nFree **tools** with *no sign-up* and `local` processing.\n\n- PDF tools\n- Image tools\n- Dev tools\n\n> Files never leave your browser.\n\n[Visit WenTool](https://daya82.github.io/wentool/)</textarea><button class="btn">'+T('预览','Preview')+'</button><div class="out"></div>';
+ el.innerHTML='<textarea># WenTool 153\n\nFree **tools** with *no sign-up* and `local` processing.\n\n- PDF tools\n- Image tools\n- Dev tools\n\n> Files never leave your browser.\n\n[Visit WenTool](https://daya82.github.io/wentool/)</textarea><button class="btn">'+T('预览','Preview')+'</button><div class="out"></div>';
  const render=()=>{const lines=el.querySelector('textarea').value.split('\n');let html='',inList=false,inCode=false;const inline=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   for(const line of lines){if(line.trim().startsWith('```')){html+=inCode?'</pre>':'<pre style="background:#12312b;color:#e6f4f0;padding:12px;border-radius:10px;overflow:auto">';inCode=!inCode;continue}if(inCode){html+=esc(line)+'\n';continue}
    const h=line.match(/^(#{1,6})\s+(.*)/);if(h){if(inList){html+='</ul>';inList=false}html+='<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>';continue}
@@ -1260,7 +1350,7 @@ TOOLS.push(
  textTool(el,s=>{if(!s.trim())throw new Error(T('请输入文本','Enter some text'));const zh=(s.match(/[\u4e00-\u9fff]/g)||[]).length;const en=(s.match(/[A-Za-z]+/g)||[]).length;const minutes=zh/400+en/200;const speak=zh/240+en/130;const fmt=m=>m<1?T('不到 1 分钟','under 1 minute'):Math.ceil(m)+' '+T('分钟','minutes');return T('汉字','Chinese chars')+': '+zh+'\n'+T('英文单词','English words')+': '+en+'\n'+T('总字符','Total chars')+': '+s.length+'\n\n'+T('默读约','Silent reading')+': '+fmt(minutes)+'\n'+T('朗读约','Reading aloud')+': '+fmt(speak)},'Paste an article');
  el.querySelector('textarea').value='WenTool 把常用工具放在一个页面里，文件只在浏览器本地处理，不上传服务器。'.repeat(6)+' Free tools run locally in your browser, no sign-up needed. '.repeat(4)}},
 {id:'txt-find-replace',cat:'text',ic:'🔎',zh:'查找替换',en:'Find & Replace',dz:'批量替换文本内容',de:'Replace all occurrences',run(el){
- el.innerHTML='<label>'+T('原文','Text')+'</label><textarea class="src">WenTool has 76 tools. WenTool is free.</textarea><div class="row"><div><label>'+T('查找','Find')+'</label><input class="find" value="76"></div><div><label>'+T('替换为','Replace with')+'</label><input class="rep" value="151"></div></div><button class="btn">'+T('全部替换','Replace all')+'</button><div class="out"></div>';
+ el.innerHTML='<label>'+T('原文','Text')+'</label><textarea class="src">WenTool has 76 tools. WenTool is free.</textarea><div class="row"><div><label>'+T('查找','Find')+'</label><input class="find" value="76"></div><div><label>'+T('替换为','Replace with')+'</label><input class="rep" value="153"></div></div><button class="btn">'+T('全部替换','Replace all')+'</button><div class="out"></div>';
  el.querySelector('.btn').onclick=()=>{const src=el.querySelector('.src').value,find=el.querySelector('.find').value,rep=el.querySelector('.rep').value;const out=el.querySelector('.out');if(!find){out.textContent=T('请输入要查找的内容','Enter text to find');return}const count=src.split(find).length-1;out.textContent=src.split(find).join(rep)+'\n\n'+T('共替换','Replaced')+' '+count+' '+T('处','occurrence(s)')}}},
 {id:'txt-line-numbers',cat:'text',ic:'🔢',zh:'文本加行号',en:'Add Line Numbers',dz:'每行前加序号',de:'Number every line',run(el){
  textTool(el,s=>{if(!s.trim())throw new Error(T('请输入文本','Enter some text'));const lines=s.split('\n');const w=String(lines.length).length;return lines.map((l,i)=>String(i+1).padStart(w,' ')+'. '+l).join('\n')},'first line');
@@ -1282,13 +1372,13 @@ TOOLS.push(
   const circled=map(c=>/[A-Z]/.test(c)?String.fromCodePoint(0x24B6+c.charCodeAt(0)-65):/[a-z]/.test(c)?String.fromCodePoint(0x24D0+c.charCodeAt(0)-97):c==='0'?'⓪':/[1-9]/.test(c)?String.fromCodePoint(0x2460+c.charCodeAt(0)-49):c);
   const italic=map(c=>c==='h'?'ℎ':/[A-Z]/.test(c)?String.fromCodePoint(0x1D434+c.charCodeAt(0)-65):/[a-z]/.test(c)?String.fromCodePoint(0x1D44E+c.charCodeAt(0)-97):c);
   return T('粗体','Bold')+': '+bold+'\n'+T('斜体','Italic')+': '+italic+'\n'+T('等宽','Monospace')+': '+mono+'\n'+T('全角','Fullwidth')+': '+full+'\n'+T('圈字','Circled')+': '+circled},'Hello 2026');
- el.querySelector('textarea').value='WenTool 151'}},
+ el.querySelector('textarea').value='WenTool 153'}},
 {id:'txt-palindrome',cat:'text',ic:'🪞',zh:'回文检测',en:'Palindrome Checker',dz:'正读反读是否一样',de:'Reads the same backwards?',run(el){
  textTool(el,s=>{const norm=s.toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');if(!norm)throw new Error(T('请输入文字','Enter some text'));const rev=[...norm].reverse().join('');const ok=norm===rev;return (ok?'✅ '+T('是回文','It is a palindrome'):'❌ '+T('不是回文','Not a palindrome'))+'\n\n'+T('清理后','Cleaned')+': '+norm+'\n'+T('反转后','Reversed')+': '+rev},'racecar');
  el.querySelector('textarea').value='上海自来水来自海上'}},
 {id:'txt-sentence-count',cat:'text',ic:'✍️',zh:'句子段落统计',en:'Sentence Counter',dz:'句数/段落/平均句长',de:'Sentences, paragraphs, avg length',run(el){
  textTool(el,s=>{if(!s.trim())throw new Error(T('请输入文本','Enter some text'));const sentences=s.split(/[。！？.!?…]+/).map(x=>x.trim()).filter(Boolean);const paras=s.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);const chars=s.replace(/\s/g,'').length;return T('句子','Sentences')+': '+sentences.length+'\n'+T('段落','Paragraphs')+': '+paras.length+'\n'+T('字符(不含空格)','Chars (no spaces)')+': '+chars+'\n'+T('平均每句','Avg per sentence')+': '+(sentences.length?(chars/sentences.length).toFixed(1):0)+' '+T('字','chars')+'\n'+T('最长句','Longest sentence')+': '+Math.max(0,...sentences.map(x=>x.length))+' '+T('字','chars')},'Paste text');
- el.querySelector('textarea').value='WenTool 有 151 个免费工具。文件在本地处理，不上传！你试过了吗？\n\n第二段从这里开始。工具包括 PDF、图片、文本和开发类。'}},
+ el.querySelector('textarea').value='WenTool 有 153 个免费工具。文件在本地处理，不上传！你试过了吗？\n\n第二段从这里开始。工具包括 PDF、图片、文本和开发类。'}},
 
 /* ---------- util (12) ---------- */
 {id:'u-calculator',cat:'util',ic:'🧮',zh:'科学计算器',en:'Scientific Calculator',dz:'支持 sqrt/sin/log/幂运算',de:'sqrt, sin, log, powers',run(el){
@@ -1357,7 +1447,7 @@ TOOLS.push(
 {id:'design-contrast',cat:'design',ic:'◐',zh:'对比度检测',en:'Contrast Checker',dz:'WCAG AA/AAA 无障碍检测',de:'WCAG AA/AAA accessibility',run(el){
  el.innerHTML='<div class="row"><div><label>'+T('文字色','Text color')+'</label><input class="fg" type="color" value="#12312b" style="height:52px"></div><div><label>'+T('背景色','Background')+'</label><input class="bg" type="color" value="#f6fbf9" style="height:52px"></div></div><button class="btn">'+T('检测对比度','Check contrast')+'</button><div class="out"></div>';
  const gen=()=>{const lum=hex=>{const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]};const fg=el.querySelector('.fg').value,bg=el.querySelector('.bg').value;const ratio=(Math.max(lum(fg),lum(bg))+0.05)/(Math.min(lum(fg),lum(bg))+0.05);
-  el.querySelector('.out').innerHTML='<div style="background:'+bg+';color:'+fg+';padding:22px;border-radius:14px;font-size:20px;font-weight:700">'+T('示例文字 WenTool 151','Sample text WenTool 151')+'</div><br><span class="big">'+ratio.toFixed(2)+' : 1</span><div style="text-align:center">AA '+T('正文','normal text')+' (≥4.5): <b>'+(ratio>=4.5?'✅ '+T('通过','Pass'):'❌ '+T('不通过','Fail'))+'</b> · AA '+T('大字','large')+' (≥3): <b>'+(ratio>=3?'✅':'❌')+'</b> · AAA (≥7): <b>'+(ratio>=7?'✅':'❌')+'</b></div>'};
+  el.querySelector('.out').innerHTML='<div style="background:'+bg+';color:'+fg+';padding:22px;border-radius:14px;font-size:20px;font-weight:700">'+T('示例文字 WenTool 153','Sample text WenTool 153')+'</div><br><span class="big">'+ratio.toFixed(2)+' : 1</span><div style="text-align:center">AA '+T('正文','normal text')+' (≥4.5): <b>'+(ratio>=4.5?'✅ '+T('通过','Pass'):'❌ '+T('不通过','Fail'))+'</b> · AA '+T('大字','large')+' (≥3): <b>'+(ratio>=3?'✅':'❌')+'</b> · AAA (≥7): <b>'+(ratio>=7?'✅':'❌')+'</b></div>'};
  el.querySelector('.btn').onclick=gen;gen()}},
 {id:'design-shadow',cat:'design',ic:'🌫️',zh:'CSS 阴影生成',en:'CSS Box Shadow Generator',dz:'偏移模糊扩散可调',de:'Offset, blur, spread controls',run(el){
  el.innerHTML='<div class="row"><div><label>'+T('水平偏移 X(px)','Offset X (px)')+'</label><input class="x" type="number" value="0"></div><div><label>'+T('垂直偏移 Y(px)','Offset Y (px)')+'</label><input class="y" type="number" value="12"></div><div><label>'+T('模糊(px)','Blur (px)')+'</label><input class="blur" type="number" value="28"></div><div><label>'+T('扩散(px)','Spread (px)')+'</label><input class="spread" type="number" value="0"></div></div><label>'+T('阴影颜色','Shadow color')+'</label><input class="color" type="color" value="#12312b" style="height:48px"><label>'+T('不透明度(0-1)','Opacity (0-1)')+'</label><input class="op" type="number" value="0.25" step="0.05"><button class="btn">'+T('生成阴影','Generate shadow')+'</button><div class="out"></div>';
@@ -1423,7 +1513,7 @@ TOOLS.push(
  textTool(el,s=>{if(!s.trim())throw new Error(T('请输入要发布的文字','Enter your post text'));const chars=[...s].length;const weighted=[...s].reduce((n,c)=>n+(/[\u4e00-\u9fff\u3000-\u30ff\uff00-\uffef]/.test(c)?2:1),0);
   const limits=[['X / Twitter',280,weighted],['微博 Weibo',140,chars],['Threads',500,chars],[T('小红书标题','Xiaohongshu title'),20,chars],[T('小红书正文','Xiaohongshu body'),1000,chars],['Instagram caption',2200,chars]];
   return T('字符数','Characters')+': '+chars+' · X '+T('加权','weighted')+': '+weighted+'\n\n'+limits.map(([name,limit,used])=>name+': '+used+' / '+limit+' '+(used<=limit?'✅ '+T('还剩','left')+' '+(limit-used):'❌ '+T('超出','over by')+' '+(used-limit))).join('\n')},'Paste your post');
- el.querySelector('textarea').value='WenTool 更新到 151 个免费工具啦！PDF、图片、文本、开发工具全都有，文件本地处理不上传，免注册直接用。'}},
+ el.querySelector('textarea').value='WenTool 更新到 153 个免费工具啦！PDF、图片、文本、开发工具全都有，文件本地处理不上传，免注册直接用。'}},
 {id:'social-emoji',cat:'social',ic:'😀',zh:'Emoji 复制库',en:'Emoji Picker',dz:'分类浏览点击复制',de:'Browse by category, click to copy',run(el){
  const cats={'常用 Common':'😀 😂 🥰 😎 🤔 👍 👏 🙏 🔥 ✨ ❤️ 🎉 🚀 💡 ✅ ❌ ⭐ 💯 👀 🙌'.split(' '),'表情 Faces':'😀 😁 😂 🤣 😊 😍 😘 😎 🤩 🥳 😴 🤯 😱 🥺 😭 😡 🤗 🫡 🤫 🫠'.split(' '),'手势 Hands':'👍 👎 👏 🙌 🙏 💪 👌 ✌️ 🤞 👉 👈 ☝️ ✋ 🖐️ 🤙 👊 ✊ 🫶'.split(' '),'动物 Animals':'🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦄 🐲'.split(' '),'食物 Food':'🍎 🍐 🍊 🍋 🍉 🍇 🍓 🫐 🍑 🍒 🥭 🍍 🥥 🥝 🍅 🥑 🍔 🍕 🍜 🍣'.split(' '),'物品 Objects':'💻 📱 ⌚ 📷 🎧 🎮 🚗 ✈️ 🚀 🏠 💰 💎 🔑 📚 ✏️ 📌 🔥 💡 🎁 🏆'.split(' ')};
  el.innerHTML='<label>'+T('分类','Category')+'</label><select>'+Object.keys(cats).map(k=>'<option>'+k+'</option>').join('')+'</select><button class="btn">'+T('显示 Emoji','Show emoji')+'</button><div class="out"></div>';
@@ -2418,8 +2508,9 @@ function render(){
  <div class="drop" id="drop">📂 ${T('拖文件到这里，自动推荐工具（或点击选择）','Drop a file here for tool suggestions')}</div>
  <input class="search" id="q" placeholder="🔍 ${T('搜索工具，如 PDF / 压缩 / 二维码','Search tools, e.g. PDF / compress / QR')}" value="${esc(Q)}">
  <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]}</button>`).join('')}</div></section>
+ <section class="glass-hero" onclick="location.hash='ai-arena'"><div><h2>⚔️ ${T('免费大模型竞技场','Free AI Arena')}</h2><p>${T('免登录、免 key，打开直接聊。同一问题同时问多家免费大模型，并排比速度和质量。','No sign-up, no key. Ask several free models at once and compare speed and quality side by side.')}</p></div><span class="hero-cta">${T('开战 →','Enter →')}</span></section>
  <section class="glass-hero" onclick="CAT='prompt';render()"><div><h2>✨ ${T('提示词工坊','Prompt Workshop')}</h2><p>${T('16 个专业提示词工具：优化、评分、A/B、自检、视频/图片/游戏成品提示词。粗想法进去，成品出来。','16 pro prompt tools: optimize, score, A/B, eval, video/image/game prompts. Rough idea in, finished prompt out.')}</p></div><span class="hero-cta">${T('进入工坊 →','Open →')}</span></section>
- <section class="quick">${['img-to-kb','img-compress','pdf-merge','pdf-split','dev-qr','dev-password','txt-count','prompt-optimize','u-length','dev-json','u-invoice','img-convert'].map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')}</section>
+ <section class="quick">${['ai-arena','img-to-kb','img-compress','pdf-merge','pdf-split','dev-qr','dev-password','txt-count','prompt-optimize','u-length','dev-json','u-invoice','img-convert'].map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')}</section>
  ${(()=>{const fav=FAV(),rec=JSON.parse(localStorage.getItem('wt-recent')||'[]');const row=(ids,title)=>ids.length?'<section class="minirow"><h3>'+title+'</h3><div class="quick">'+ids.map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')+'</div></section>':'';return row(fav,'⭐ '+T('我的收藏','Favorites'))+row(rec,'🕘 '+T('最近使用','Recent'))})()}
  <section class="grid">${list.map(t=>`<div class="card" onclick="location.hash='${t.id}'"><div class="ic">${t.ic}</div><h3>${LANG==='zh'?t.zh:t.en}</h3><p>${LANG==='zh'?t.dz:t.de}</p>${t.cat==='cn'?'<span class="tag">中文特色</span>':t.cat==='prompt'?'<span class="tag">✨ 提示词</span>':''}<span class="fav-star" onclick="toggleFav('${t.id}',event)">${FAV().includes(t.id)?'⭐':'☆'}</span></div>`).join('')||'<p>'+T('没找到，换个关键词','No tools found')+'</p>'}</section>
  <section class="tool" style="padding-top:0">${adSlot()}
