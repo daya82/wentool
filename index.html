@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WenTool 文工具 — 153个免费工具，文件不上传 | 153 Free Tools, Files Never Uploaded</title>
-<meta name="description" content="WenTool 文工具：153个免费在线工具，图片压缩到指定KB、PDF、提示词工坊、文本与开发工具。免注册、无水印、文件本地处理不上传。153 free tools, no sign-up, files never uploaded.">
+<title>WenTool 文工具 — 154个免费工具，文件不上传 | 154 Free Tools, Files Never Uploaded</title>
+<meta name="description" content="WenTool 文工具：154个免费在线工具，图片压缩到指定KB、PDF、提示词工坊、文本与开发工具。免注册、无水印、文件本地处理不上传。154 free tools, no sign-up, files never uploaded.">
 <meta name="theme-color" content="#7c6cf0">
 <link rel="canonical" href="https://daya82.github.io/wentool/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="WenTool 文工具">
-<meta property="og:title" content="WenTool 文工具 — 153个免费工具，文件不上传">
+<meta property="og:title" content="WenTool 文工具 — 154个免费工具，文件不上传">
 <meta property="og:description" content="图片压到指定KB、PDF、提示词工坊、文本开发工具，免注册无水印，本地处理。">
 <meta property="og:url" content="https://daya82.github.io/wentool/">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="WenTool 文工具 — 153 Free Tools">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="WenTool 文工具 — 154 Free Tools">
 <meta name="twitter:description" content="Free tools, files never uploaded. No sign-up, no watermark.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WenTool 文工具","url":"https://daya82.github.io/wentool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"153 free bilingual online tools. Files are processed locally in the browser and never uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WenTool 文工具","url":"https://daya82.github.io/wentool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"154 free bilingual online tools. Files are processed locally in the browser and never uploaded."}</script>
 <script>try{var _t=localStorage.getItem("wt-theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script><style>
 /* ==========================================================================
    WenTool — iOS 26 毛玻璃 UI 片段 (glass.css)
@@ -30,7 +30,7 @@
   /* 白天彩色渐变底：蓝 → 紫 → 粉 → 橙，叠两团柔光晕增加玻璃折射感 */
   --bg:
     radial-gradient(60rem 40rem at 8% -10%, rgba(56,150,255,.45), transparent 60%),
-    radial-gradient(52rem 36rem at 105% 8%, rgba(236,72,153,.38), transparent 60%),
+    radial-gradient(52rem 36rem at 105% 8%, rgba(236,72,154,.38), transparent 60%),
     radial-gradient(48rem 34rem at 50% 115%, rgba(249,115,22,.34), transparent 62%),
     linear-gradient(135deg,#7dd3fc 0%,#a78bfa 38%,#f9a8d4 68%,#fdba74 100%);
   --bg-solid:#dbeafe;                       /* 降级/滚动条等场景的实色底 */
@@ -614,10 +614,52 @@ function aiDirectory(el){
  +rows.map(r=>'<div class="out" style="margin:8px 0"><b>'+r[0]+'</b> · '+r[1]+' · '+r[2]+' · '+r[3]+'<br><a href="'+r[4]+'" target="_blank" rel="noopener">'+r[4]+'</a></div>').join('')
  +'<button class="btn" onclick="location.hash=\'ai-arena\'">'+T('⚔️ 去竞技场免登录直接聊','⚔️ Open the no-sign-up Arena')+'</button>';
 }
+function aiImageArena(el){
+ const pre=localStorage.getItem('wt-img-prompt')||'a red panda astronaut, pixel art, detailed';
+ el.innerHTML='<p style="color:var(--text-2)">'+T('免登录、免 key 免费生图。Pollinations 秒出带小水印；AI Horde 志愿者排队可能很久。⚠️ 提示词发往第三方，勿发隐私；商用前查各模型许可证。','No sign-up free image generation. Pollinations is fast with a small watermark; AI Horde volunteers may queue long. Prompts go to third parties; check model licences before commercial use.')+'</p>'
+ +'<textarea id="q" rows="3">'+esc(pre)+'</textarea><div class="row"><select id="sz"><option value="512x512">512×512</option><option value="768x512">768×512</option><option value="512x768">512×768</option></select><button class="btn" id="go">'+T('🎨 两家同台生图','🎨 Generate with both')+'</button></div><div id="res"></div>';
+ const res=el.querySelector('#res');
+ const card=(name,body)=>'<div class="out" style="margin:10px 0"><b>'+name+'</b><div class="ai-body">'+body+'</div></div>';
+ async function pollinations(q,w,h,box){
+  const t0=performance.now();const seed=Math.floor(Math.random()*99999);
+  const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(q)+'?width='+w+'&height='+h+'&seed='+seed;
+  const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+  const b=await r.blob();const obj=URL.createObjectURL(b);
+  box.innerHTML='<div style="opacity:.7;font-size:12px">sana · '+((performance.now()-t0)/1000).toFixed(1)+'s · '+(b.size/1024).toFixed(0)+'KB · '+T('带小水印','small watermark')+'</div><img loading="lazy" src="'+obj+'" style="width:100%;border-radius:14px;margin-top:6px"><button class="btn btn2 dl">'+T('下载图片','Download')+'</button>';
+  box.querySelector('.dl').onclick=()=>dl(b,'wentool-pollinations.jpg');
+ }
+ async function horde(q,w,h,box){
+  const t0=performance.now();const H={'Content-Type':'application/json','apikey':'0000000000','Client-Agent':'WenTool:1.0:daya82'};
+  const r=await fetch('https://stablehorde.net/api/v2/generate/async',{method:'POST',headers:H,body:JSON.stringify({prompt:q,params:{width:w,height:h,steps:20,n:1},nsfw:false,censor_nsfw:true,models:['Deliberate'],r2:true})});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  for(let i=0;i<120;i++){
+   await new Promise(s=>setTimeout(s,5000));
+   const sr=await fetch('https://stablehorde.net/api/v2/generate/status/'+j.id,{headers:H});
+   if(!sr.ok)continue;const st=await sr.json();
+   box.textContent=T('排队中…位置 ','Queued… position ')+(st.queue_position??'-')+T('，预计 ',' ETA ')+Math.round((st.wait_time||0)/60)+T(' 分钟（志愿者GPU，匿名优先低）',' min (volunteer GPU, anonymous = low priority)');
+   if(st.faulted)throw new Error(T('生成失败','Generation faulted'));
+   if(st.done){const g=(st.generations||[])[0];if(!g)throw new Error(T('无结果','No result'));
+    const src=g.img.startsWith('http')?g.img:'data:image/webp;base64,'+g.img;
+    box.innerHTML='<div style="opacity:.7;font-size:12px">Deliberate · '+((performance.now()-t0)/1000).toFixed(0)+'s</div><img loading="lazy" src="'+src+'" style="width:100%;border-radius:14px;margin-top:6px"><a class="btn btn2" href="'+src+'" download="wentool-horde.webp" target="_blank" rel="noopener">'+T('下载图片','Download')+'</a>';return}
+  }
+  throw new Error(T('排队超时，可稍后再试','Queue timeout, retry later'));
+ }
+ el.querySelector('#go').onclick=async()=>{
+  const q=el.querySelector('#q').value.trim();if(!q)return;
+  const [w,h]=el.querySelector('#sz').value.split('x').map(Number);
+  res.innerHTML=card('Pollinations Classic',T('生成中…','Generating…'))+card('AI Horde',T('提交中…','Submitting…'));
+  const boxes=[...res.querySelectorAll('.ai-body')];
+  pollinations(q,w,h,boxes[0]).catch(e=>boxes[0].textContent='❌ '+e.message);
+  horde(q,w,h,boxes[1]).catch(e=>boxes[1].textContent='❌ '+e.message);
+ };
+}
+
 </script>
 <script>
 const TOOLS=[
 {id:'ai-arena',cat:'ai',ic:'⚔️',zh:'免费大模型竞技场',en:'Free AI Arena',dz:'免登录免key，四家大模型同台对比',de:'No sign-up, no key — 4 free models battle',run(el){aiArena(el)}},
+{id:'ai-image',cat:'ai',ic:'🎨',zh:'免费生图竞技场',en:'Free Image Arena',dz:'免登录免key，两家免费生图对比',de:'No sign-up free image generation battle',run(el){aiImageArena(el)}},
 {id:'ai-directory',cat:'ai',ic:'🗂️',zh:'免费大模型目录',en:'Free AI Directory',dz:'全网真免费官方渠道与限额隐私',de:'Verified free AI channels, limits & privacy',run(el){aiDirectory(el)}},
 {id:'img-compress',cat:'image',ic:'🗜️',zh:'图片压缩',en:'Image Compressor',dz:'压缩 JPG/PNG 体积',de:'Shrink JPG/PNG files',run(el){imgTool(el,async(f,res)=>{const img=await loadImg(f);const c=document.createElement('canvas');const s=Math.min(1,1920/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await canvasBlob(c,'image/jpeg',.72);res.innerHTML=`<div class="out">${(f.size/1024).toFixed(0)}KB → ${(b.size/1024).toFixed(0)}KB</div>`;const btn=document.createElement('button');btn.className='btn';btn.textContent=T('下载','Download');btn.onclick=()=>dl(b,'wentool-compressed.jpg');res.append(btn)})}},
 {id:'img-to-kb',cat:'image',ic:'🎯',zh:'图片压到指定KB',en:'Compress Image to KB',dz:'滑杆1-500KB，报名证件照神器',de:'Exact KB size, from 1KB',run(el){
@@ -725,7 +767,7 @@ function pOut(el){
 el.insertAdjacentHTML('beforeend','<button class="btn btn2 cp" type="button">'+T('复制结果','Copy result')+'</button><button class="btn arena-send" type="button">'+T('⚔️ 送入大模型竞技场实测','⚔️ Test in AI Arena')+'</button><div class="out" aria-live="polite"></div>');
 const out=el.querySelector('.out');
 el.querySelector('.cp').onclick=()=>{navigator.clipboard.writeText(out.textContent);el.querySelector('.cp').textContent=T('已复制 ✓','Copied ✓')};
-el.querySelector('.arena-send').onclick=()=>{localStorage.setItem('wt-arena-prompt',out.textContent);location.hash='ai-arena'};
+el.querySelector('.arena-send').onclick=()=>{localStorage.setItem('wt-arena-prompt',out.textContent);location.hash='ai-arena'};const ib=document.createElement('button');ib.className='btn btn2';ib.type='button';ib.textContent=T('🎨 送入生图竞技场','🎨 Generate image');ib.onclick=()=>{localStorage.setItem('wt-img-prompt',out.textContent);location.hash='ai-image'};el.querySelector('.arena-send').after(ib);
 return t=>{out.textContent=t};
 }
 function pField(label,inner){return '<label>'+label+'</label>'+inner}
@@ -2522,7 +2564,7 @@ function render(){
  <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]}</button>`).join('')}</div></section>
  <section class="glass-hero" onclick="location.hash='ai-arena'"><div><h2>⚔️ ${T('免费大模型竞技场','Free AI Arena')}</h2><p>${T('免登录、免 key，打开直接聊。同一问题同时问多家免费大模型，并排比速度和质量。','No sign-up, no key. Ask several free models at once and compare speed and quality side by side.')}</p></div><span class="hero-cta">${T('开战 →','Enter →')}</span></section>
  <section class="glass-hero" onclick="CAT='prompt';render()"><div><h2>✨ ${T('提示词工坊','Prompt Workshop')}</h2><p>${T('16 个专业提示词工具：优化、评分、A/B、自检、视频/图片/游戏成品提示词。粗想法进去，成品出来。','16 pro prompt tools: optimize, score, A/B, eval, video/image/game prompts. Rough idea in, finished prompt out.')}</p></div><span class="hero-cta">${T('进入工坊 →','Open →')}</span></section>
- <section class="quick">${['ai-arena','img-to-kb','img-compress','pdf-merge','pdf-split','dev-qr','dev-password','txt-count','prompt-optimize','u-length','dev-json','u-invoice','img-convert'].map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')}</section>
+ <section class="quick">${['ai-arena','ai-image','img-to-kb','img-compress','pdf-merge','pdf-split','dev-qr','dev-password','txt-count','prompt-optimize','u-length','dev-json','u-invoice','img-convert'].map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')}</section>
  ${(()=>{const fav=FAV(),rec=JSON.parse(localStorage.getItem('wt-recent')||'[]');const row=(ids,title)=>ids.length?'<section class="minirow"><h3>'+title+'</h3><div class="quick">'+ids.map(id=>{const t=TOOLS.find(x=>x.id===id);return t?'<button onclick="location.hash=\''+id+'\'">'+t.ic+' '+(LANG==='zh'?t.zh:t.en)+'</button>':''}).join('')+'</div></section>':'';return row(fav,'⭐ '+T('我的收藏','Favorites'))+row(rec,'🕘 '+T('最近使用','Recent'))})()}
  <section class="grid">${list.map(t=>`<div class="card" onclick="location.hash='${t.id}'"><div class="ic">${t.ic}</div><h3>${LANG==='zh'?t.zh:t.en}</h3><p>${LANG==='zh'?t.dz:t.de}</p>${t.cat==='cn'?'<span class="tag">中文特色</span>':t.cat==='prompt'?'<span class="tag">✨ 提示词</span>':''}<span class="fav-star" onclick="toggleFav('${t.id}',event)">${FAV().includes(t.id)?'⭐':'☆'}</span></div>`).join('')||'<p>'+T('没找到，换个关键词','No tools found')+'</p>'}</section>
  <section class="tool" style="padding-top:0">${adSlot()}
