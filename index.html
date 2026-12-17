@@ -2705,7 +2705,7 @@ function render(){
  <p>${T(TOOLS.length+' 个工具 · 免注册 · 无水印 · 大学生和打工人收藏备用',''+TOOLS.length+' tools · No sign-up · No watermark · Bookmark this')}</p>
  <div class="trust"><span>✅ ${T('永久免费','Free forever')}</span><span>🔒 ${T('本地处理','Local processing')}</span><span>🚫 ${T('免注册','No sign-up')}</span></div>
  <div class="drop" id="drop">📂 ${T('拖文件到这里，自动推荐工具（或点击选择）','Drop a file here for tool suggestions')}</div>
- <div class="searchwrap"><input class="search" id="q" placeholder="🔍 ${T('搜工具：拼接 / 压缩 / PDF','Search: stitch / compress / PDF')}" value="${esc(Q)}"><div class="hotwords"><span>${T('热门','Hot')}</span><button onclick="location.hash='github-top'">⭐ ${T('万星榜','GitHub Top 5000')}</button>${['拼接','压缩','九宫格','PDF合并','二维码','提示词','生图','翻译'].map(w=>'<button onclick="Q=\''+w+'\';CAT=\'all\';render()">'+w+'</button>').join('')}</div></div>
+ <div class="searchwrap"><input class="search" id="q" placeholder="🔍 ${T('搜工具：拼接 / 压缩 / PDF','Search: stitch / compress / PDF')}" value="${esc(Q)}"><div class="hotwords"><span>${T('热门','Hot')}</span><button onclick="location.hash='github-top'">⭐ ${T('GitHub万星榜','GitHub Top 5000')}</button>${['拼接','压缩','九宫格','PDF合并','二维码','提示词','生图','翻译'].map(w=>'<button onclick="Q=\''+w+'\';CAT=\'all\';render()">'+w+'</button>').join('')}</div></div>
  <div class="cats">${CATS.map(c=>`<button class="${CAT===c[0]?'on':''}" onclick="CAT='${c[0]}';render()">${LANG==='zh'?c[1]:c[2]} ${c[0]==='all'?TOOLS.length:TOOLS.filter(t=>t.cat===c[0]).length}</button>`).join('')}</div></section>
  <section class="taskrow">
  <button onclick="location.hash='img-stitch'"><b>🧵 ${T('拼图片','Stitch images')}</b><small>${T('长图 · 横拼 · 九宫格','Long image · grid')}</small></button>
